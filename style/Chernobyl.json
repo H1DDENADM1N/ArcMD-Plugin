@@ -1,0 +1,97 @@
+{
+  "boldWeight": 600,
+  "headingWeight": 500,
+  "tableAlign": "left",
+  "tableHeaderAlign": "left",
+  "tableHeaderWeight": 600,
+  "light": {
+    "paper": "#FFFFFF",
+    "text": "#1F2329",
+    "muted": "#646A73",
+    "headingText": "#1F2329",
+    "boldText": "#1F2329",
+    "accent": "#336DF4",
+    "tableHeader": "#F2F3F5",
+    "tableHeaderText": "#1F2329",
+    "tableLine": "#DEE0E3",
+    "tableStripe": "#F7F8FA",
+    "highlight": "#FFF67ACC",
+    "highlights": {
+      "yellow": "#FFF3A1",
+      "green": "#CDEFD9",
+      "blue": "#D6E8FA",
+      "red": "#FADBD8",
+      "purple": "#E8DDFF",
+      "orange": "#FBE3CC"
+    },
+    "textColors": {
+      "green": "#2A7A5E",
+      "blue": "#336DF4",
+      "red": "#C0392B",
+      "yellow": "#9A7D0A",
+      "purple": "#7D3C98",
+      "orange": "#C56A1A"
+    },
+    "cellFills": {
+      "green": "#E8F5EE",
+      "blue": "#E8F0FB",
+      "red": "#FCEDEC",
+      "yellow": "#FFF8E1",
+      "purple": "#F3ECFA",
+      "orange": "#FFF0E0"
+    },
+    "codeFill": "#F5F6F7",
+    "codeBorder": "#DEE0E3",
+    "codeText": "#2B2F36",
+    "inlineCodeFill": "#F2F3F5",
+    "inlineCodeText": "#2B2F36",
+    "inlineTexFill": "#F2F3F5",
+    "texBlockFill": "#F5F6F7",
+    "quoteBar": "#BBBFC4"
+  },
+  "dark": {
+    "paper": "#151A17",
+    "text": "#FFFFFF",
+    "muted": "#B7B7B7",
+    "headingText": "#FFFFFF",
+    "boldText": "#FFFFFF",
+    "accent": "#91FFC8",
+    "tableHeader": "#212B27",
+    "tableHeaderText": "#91FFC8",
+    "tableLine": "#383838",
+    "tableStripe": "#1C211F",
+    "highlight": "#91FFC873",
+    "highlights": {
+      "green": "#91FFC84D",
+      "yellow": "#F4DF6A4D",
+      "blue": "#81B1DB4D",
+      "red": "#D26B6B4D",
+      "purple": "#C88FD04D",
+      "orange": "#DA924A4D"
+    },
+    "textColors": {
+      "green": "#91FFC8",
+      "blue": "#81B1DB",
+      "red": "#FF795E",
+      "yellow": "#F4DF6A",
+      "purple": "#C88FD0",
+      "orange": "#E1BB8A"
+    },
+    "cellFills": {
+      "green": "#91FFC81A",
+      "blue": "#81B1DB1A",
+      "red": "#D26B6B1A",
+      "yellow": "#F4DF6A1A",
+      "purple": "#C88FD01A",
+      "orange": "#DA924A1A"
+    },
+    "codeFill": "#212B27",
+    "codeBorder": "#2A3932",
+    "codeText": "#E8EDEA",
+    "inlineCodeFill": "#FFFFFF0D",
+    "inlineCodeText": "#FF795E",
+    "inlineTexFill": "#91FFC814",
+    "texBlockFill": "#212B27",
+    "quoteBar": "#91FFC8"
+  }
+}

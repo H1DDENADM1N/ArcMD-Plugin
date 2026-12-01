@@ -1,0 +1,6 @@
+# Normalise line endings so the fixtures and golden files stay byte-identical
+# across Windows and Unix checkouts.
+* text=auto eol=lf
+
+*.wasm binary
+*.zip binary

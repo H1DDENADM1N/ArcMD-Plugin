@@ -1,0 +1,78 @@
+{
+  "id": "dev.arcmd.markdownlint",
+  "name": "Markdown 检查",
+  "version": "0.1.0",
+  "description": "按 Markdown 规范检查当前文档：列出问题所在的行与规则，并可自动修复其中可机械修复的部分。",
+  "author": "H1DDENADM1N",
+  "license": "MIT",
+  "runtime": "wasm",
+  "main": "plugin.wasm",
+  "permissions": ["document:read", "space:read", "space:write"],
+  "contributes": {
+    "commands": [
+      {
+        "id": "lint",
+        "title": "检查 Markdown 规范",
+        "when": "document",
+        "primary": true
+      },
+      {
+        "id": "lint-fix",
+        "title": "检查并修复 Markdown",
+        "when": "document"
+      }
+    ],
+    "settings": [
+      {
+        "id": "disabled",
+        "title": "禁用的规则",
+        "description": "逗号分隔的规则号，例如 MD013,MD033",
+        "type": "string"
+      },
+      {
+        "id": "maxLineLength",
+        "title": "最大行宽",
+        "description": "0 表示不检查 MD013；中文写作建议 120 以上",
+        "type": "string",
+        "default": "0"
+      },
+      {
+        "id": "headingStyle",
+        "title": "标题样式",
+        "description": "MD003：一致即可，或强制 ATX / Setext",
+        "type": "select",
+        "default": "consistent",
+        "options": [
+          { "value": "consistent", "label": "与首个标题一致" },
+          { "value": "atx", "label": "ATX（# 开头）" },
+          { "value": "setext", "label": "Setext（下划线）" }
+        ]
+      },
+      {
+        "id": "tablePipeStyle",
+        "title": "表格竖线",
+        "description": "MD055：首尾竖线是否保留",
+        "type": "select",
+        "default": "consistent",
+        "options": [
+          { "value": "consistent", "label": "与表头一致" },
+          { "value": "leading_and_trailing", "label": "必须有首尾竖线" },
+          { "value": "no_leading_or_trailing", "label": "不要首尾竖线" }
+        ]
+      },
+      {
+        "id": "properNames",
+        "title": "专有名词",
+        "description": "逗号分隔，检查大小写是否统一，例如 ArcMD,WebAssembly",
+        "type": "string"
+      },
+      {
+        "id": "allowHTML",
+        "title": "检查内联 HTML",
+        "description": "开启后报告 MD033",
+        "type": "bool",
+        "default": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,176 @@
+[
+ {
+  "line": 9,
+  "rule": "MD001",
+  "detail": "Expected: h4; Actual: h5",
+  "fixable": false
+ },
+ {
+  "line": 5,
+  "rule": "MD003",
+  "detail": "Expected: atx; Actual: atx_closed",
+  "fixable": false
+ },
+ {
+  "line": 12,
+  "rule": "MD004",
+  "detail": "Expected: asterisk; Actual: dash",
+  "fixable": true
+ },
+ {
+  "line": 7,
+  "rule": "MD009",
+  "detail": "Expected: 0 or 2; Actual: 1",
+  "fixable": true
+ },
+ {
+  "line": 38,
+  "rule": "MD010",
+  "detail": "Column: 11",
+  "fixable": true
+ },
+ {
+  "line": 40,
+  "rule": "MD012",
+  "detail": "Expected: 1; Actual: 2",
+  "fixable": true
+ },
+ {
+  "line": 30,
+  "rule": "MD019",
+  "detail": "",
+  "fixable": true
+ },
+ {
+  "line": 4,
+  "rule": "MD022",
+  "detail": "Expected: 1; Actual: 0; Above",
+  "fixable": true
+ },
+ {
+  "line": 4,
+  "rule": "MD022",
+  "detail": "Expected: 1; Actual: 0; Below",
+  "fixable": true
+ },
+ {
+  "line": 5,
+  "rule": "MD022",
+  "detail": "Expected: 1; Actual: 0; Above",
+  "fixable": true
+ },
+ {
+  "line": 9,
+  "rule": "MD022",
+  "detail": "Expected: 1; Actual: 0; Above",
+  "fixable": true
+ },
+ {
+  "line": 36,
+  "rule": "MD024",
+  "detail": "",
+  "fixable": false
+ },
+ {
+  "line": 53,
+  "rule": "MD025",
+  "detail": "",
+  "fixable": false
+ },
+ {
+  "line": 32,
+  "rule": "MD026",
+  "detail": "Punctuation: '。'",
+  "fixable": true
+ },
+ {
+  "line": 15,
+  "rule": "MD029",
+  "detail": "Expected: 2; Actual: 3; Style: 1/2/3",
+  "fixable": true
+ },
+ {
+  "line": 44,
+  "rule": "MD031",
+  "detail": "",
+  "fixable": true
+ },
+ {
+  "line": 49,
+  "rule": "MD031",
+  "detail": "",
+  "fixable": true
+ },
+ {
+  "line": 11,
+  "rule": "MD032",
+  "detail": "",
+  "fixable": true
+ },
+ {
+  "line": 12,
+  "rule": "MD032",
+  "detail": "",
+  "fixable": true
+ },
+ {
+  "line": 23,
+  "rule": "MD034",
+  "detail": "",
+  "fixable": true
+ },
+ {
+  "line": 17,
+  "rule": "MD037",
+  "detail": "",
+  "fixable": true
+ },
+ {
+  "line": 17,
+  "rule": "MD037",
+  "detail": "",
+  "fixable": true
+ },
+ {
+  "line": 19,
+  "rule": "MD038",
+  "detail": "",
+  "fixable": true
+ },
+ {
+  "line": 21,
+  "rule": "MD039",
+  "detail": "",
+  "fixable": true
+ },
+ {
+  "line": 21,
+  "rule": "MD039",
+  "detail": "",
+  "fixable": true
+ },
+ {
+  "line": 49,
+  "rule": "MD040",
+  "detail": "",
+  "fixable": false
+ },
+ {
+  "line": 28,
+  "rule": "MD055",
+  "detail": "Expected: leading_and_trailing; Actual: no_leading_or_trailing; Missing leading pipe",
+  "fixable": false
+ },
+ {
+  "line": 28,
+  "rule": "MD055",
+  "detail": "Expected: leading_and_trailing; Actual: no_leading_or_trailing; Missing trailing pipe",
+  "fixable": false
+ },
+ {
+  "line": 28,
+  "rule": "MD056",
+  "detail": "Expected: 2; Actual: 1; Too few cells, row will be missing data",
+  "fixable": false
+ }
+]
