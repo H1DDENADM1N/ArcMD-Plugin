@@ -1,0 +1,9 @@
+[
+  {"id": "p1", "rule": "term-case", "line": 3, "col": 3, "old": "arcmd", "new": "ArcMD"},
+  {"id": "p2", "rule": "term-case", "line": 3, "col": 15, "old": "webassembly", "new": "WebAssembly"},
+  {"id": "p3", "rule": "dup-char", "line": 12, "col": 3, "old": "的的", "new": "的"},
+  {"id": "p4", "rule": "dup-word", "line": 14, "col": 1, "old": "The the", "new": "The"},
+  {"id": "p5", "rule": "fullwidth", "line": 16, "col": 1, "old": "ＡＢＣ１２３", "new": "ABC123"},
+  {"id": "p6", "rule": "fullwidth", "line": 16, "col": 9, "old": "　", "new": " "},
+  {"id": "p7", "rule": "glossary", "line": 18, "col": 2, "old": "再接再励", "new": "再接再厉"}
+]

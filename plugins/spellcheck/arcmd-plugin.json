@@ -1,0 +1,42 @@
+{
+  "id": "dev.arcmd.spellcheck",
+  "name": "拼写检查",
+  "version": "0.1.0",
+  "description": "检查当前文档的术语写法、重复字词与全角字符，给出可复制的补丁块。只报不改：改由你或 Agent 完成。",
+  "author": "H1DDENADM1N",
+  "license": "MIT",
+  "runtime": "wasm",
+  "main": "plugin.wasm",
+  "permissions": ["document:read", "space:read"],
+  "contributes": {
+    "commands": [
+      {
+        "id": "check",
+        "title": "拼写检查",
+        "when": "document",
+        "primary": true
+      },
+      {
+        "id": "check-selection",
+        "title": "拼写检查（选区）",
+        "when": "selection"
+      }
+    ],
+    "settings": [
+      {
+        "id": "maxRows",
+        "title": "最多列出",
+        "description": "报告表与补丁条数的上限，默认 200",
+        "type": "string",
+        "default": "200"
+      },
+      {
+        "id": "dictionary",
+        "title": "词表文档",
+        "description": "空间里的词表文档路径，留空用 拼写检查词表.md",
+        "type": "string",
+        "default": "拼写检查词表.md"
+      }
+    ]
+  }
+}

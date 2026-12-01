@@ -1,6 +1,6 @@
 # 验收测试指南
 
-装好两个插件后，按下面的用例走一遍，15 分钟内能确认"能用"、"没坏"、以及"修得对不对"。
+装好插件后，按下面的用例走一遍，15 分钟内能确认"能用"、"没坏"、以及"修得对不对"。三个插件：markdownlint、md-padding、spellcheck。
 
 ## 0. 测试文件
 
@@ -11,6 +11,11 @@
 | `testdata/pad-sample.md` | 中英文混排，含代码/公式/链接 | 补 9 个空格，2 行变化 |
 | `testdata/pad-sample.expected.md` | 排版后的期望结果 | 与执行后的文件逐字节相同 |
 | `testdata/reference/*.json` | 真 markdownlint 0.42.2 的输出 | 与插件的诊断逐条一致（`TestParityWithMarkdownlint`） |
+| `testdata/spellcheck/issues.md` | 埋了 7 个可修 + 2 个无法定位的问题 | 7 条补丁、2 条「需确认」、总计 9 条 |
+| `testdata/spellcheck/issues.expected.json` | 上面那份的期望补丁 | 与插件逐字段一致（`TestFixtureIssues`） |
+| `testdata/spellcheck/clean.md` | 干净文档，含代码/路径/URL 诱饵 | 0 条（`TestFixtureClean`） |
+| `testdata/spellcheck/spelling.md` | 真词典：`teh`、`recieve`，外加驼峰/缩写/连字符 | 2 条拼写、0 条补丁（`TestFixtureSpelling`） |
+| `testdata/spellcheck/wordlist.md` | 空间词表样例，四段齐全 | 术语生效、allow 抑制、deny 只报、fix 给建议（`TestFixtureWordList`） |
 
 > `lint-sample.md` 第 7 行行尾有 1 个空格、第 8 行有 2 个（合法的硬换行），这是 MD009 的考点。
 > **用 ArcMD 打开即可，不要保存**——很多编辑器保存时会自动去掉行尾空格，考点就没了。
@@ -19,10 +24,10 @@
 
 0. 把 `testdata/` 里的 `.md` 拷进任一空间（或用侧边栏「在外部空间打开文件」直接打开）——
    插件只对空间里的文档生效，修复与排版都要写回空间文件。
-1. 资料库（`⌘⇧L`）→ 插件，能看到「Markdown 检查」「中英文排版」两张卡片，且为启用状态。
+1. 资料库（`⌘⇧L`）→ 插件，能看到「Markdown 检查」「中英文排版」「拼写检查」三张卡片，且为启用状态。
 2. 打开任意文档后按 `⌘K`，能搜到「检查 Markdown 规范」「检查并修复 Markdown」「中英文排版」「中英文排版预览」。
    - 搜不到：命令带 `when: document`，**必须先打开一个文档**。
-   - 卡片显示"损坏"：检查插件目录里是否有 `arcmd-plugin.json` 与 `plugin.wasm`，且目录名等于 `dev.arcmd.markdownlint` / `dev.arcmd.md-padding`。
+   - 卡片显示"损坏"：检查插件目录里是否有 `arcmd-plugin.json` 与 `plugin.wasm`，且目录名等于 `dev.arcmd.markdownlint` / `dev.arcmd.md-padding` / `dev.arcmd.spellcheck`。
 
 ## 2. 用例 A：检查（只读）
 
@@ -135,10 +140,48 @@ bash tools/build.sh
 go run ./tools/run -plugin plugins/markdownlint -command lint -doc testdata/lint-sample.md      # 29 个问题
 go run ./tools/run -plugin plugins/markdownlint -command lint -doc testdata/clean-sample.md     # 通过
 go run ./tools/run -plugin plugins/md-padding -command preview -doc testdata/pad-sample.md -space .
-go test ./...   # 94 个用例，含与真 markdownlint 的逐条对照
+go run ./tools/run -plugin plugins/spellcheck -command check -doc testdata/spellcheck/issues.md   # 6 可应用 + 1 需确认 + 2 需人工
+go run ./tools/run -plugin plugins/spellcheck -command check-selection -doc testdata/spellcheck/issues.md -sel 8:37   # 第 3 行
+go run ./tools/dictcheck -defaults
+go test ./...   # 单测 + 真实 wasm 端到端 + 与真 markdownlint 的逐条对照
 ```
 
-## 9. 与 Typora 版的差距（平台边界，不是没做）
+## 9. 用例 H：拼写检查（只报不改）
+
+**步骤**：打开 `testdata/spellcheck/issues.md` → `⌘K` →「拼写检查」。
+
+期望状态：`6 处可应用 · 1 处需确认 · 2 处需人工`；计数行 `中文 2 处 · 英文 7 处 · 需确认 2 处`。
+
+| 编号 | 行 | 现状 | 建议 | 规则 | 置信 |
+| --- | --- | --- | --- | --- | --- |
+| p1 | 3 | arcmd | ArcMD | 术语大小写 | 确定 |
+| p2 | 3 | webassembly | WebAssembly | 术语大小写 | 确定 |
+| p3 | 12 | 的的 | 的 | 重字 | 确定 |
+| p4 | 14 | The the | The | 重词 | 确定 |
+| p5 | 16 | ＡＢＣ１２３ | ABC123 | 全角字符 | 确定 |
+| p6 | 16 | （全角空格） | 半角空格 | 全角字符 | 确定 |
+| p7 | 18 | 再接再励 | 再接再厉 | 混淆词 | 需确认后应用 |
+| — | 22 | pdf | PDF | 术语大小写 | 需确认（出现 2 次） |
+| — | 23 | pdf | PDF | 术语大小写 | 需确认（出现 2 次） |
+
+后两行是同一行的两个 `pdf`，行内扩张到行界仍不唯一，只进报告不进补丁块——这是「宁可少改」那条规则的可视证据。
+
+**四条不该报**：代码块与行内码里的 `json`；`prefs.json` / `egoist/mygo` / `.github/workflows/build.yml` 这类路径；`常常` `渐渐`；`had had`。打开 `testdata/spellcheck/clean.md` 必须是 0 条。
+
+**拼写**：打开 `testdata/spellcheck/spelling.md`，只有 `teh` 与 `recieve` 两条（`ArcMD` 驼峰、`CLI` 缩写、`Toolchain` 首字母大写、`hand-drawn` 连字符都被跳过），建议列显示候选而不是 `—`。
+
+**选区**：选中第 3 行 →「拼写检查（选区）」，标题应带「选区 第 3–3 行」且只剩 p1、p2。点进插件界面后高亮会消失（宿主失焦不画），范围仍在；真取不到时标题写「未取到选区，已检查整篇」。
+
+**词表**：把 `testdata/spellcheck/wordlist.md` 复制成空间根的 `拼写检查词表.md`，检查一份写着 `用 arcmd 打开，mytool 上线，说白了不行，按装完成。` 的文档：
+
+- `arcmd` 不再报（`[allow]` 一票否决）
+- `mytool` → `MyTool`（`[terms]`）
+- `说白了` 报「禁用词，需人工改写」，没有补丁（`[deny]`）
+- `按装` → `安装`，标「需确认后应用」（`[fix]`）
+
+**补丁块**：报告末尾应有 7 条 patch，`old` 都是全文档唯一的串。贴给 Agent，或喂给 `arcmd mcp` 的 `doc_edit(mode:"patch")`；应用后重跑，命中减少且不新增。
+
+## 10. 与 Typora 版的差距（平台边界，不是没做）
 
 | Typora 有 | ArcMD 插件 | 原因 |
 | --- | --- | --- |
@@ -151,7 +194,7 @@ go test ./...   # 94 个用例，含与真 markdownlint 的逐条对照
 能对等的部分已经对等：**同一个文件上，诊断逐条一致**（`TestParityWithMarkdownlint` 用真 markdownlint 0.42.2 的输出做基线）。
 32 条规则里 21 条在测试文件上被触发并核对过；未触发的规则（MD013/MD033/MD044/MD046/MD047/MD048/MD058）另有单测覆盖。
 
-## 10. 排障
+## 11. 排障
 
 | 现象 | 原因 | 处理 |
 | --- | --- | --- |
@@ -163,7 +206,7 @@ go test ./...   # 94 个用例，含与真 markdownlint 的逐条对照
 | 只报部分规则 | 设置里填了「禁用的规则」 | 清空设置项 `disabled` |
 | md-padding 提示"无法确定文档所属的空间" | 文档不在空间里 | 把文件放进空间再打开 |
 
-## 11. 回归：改了规则怎么验
+## 12. 回归：改了规则怎么验
 
 1. 改 `plugins/markdownlint/lint/rules.go`
 2. `go test ./plugins/markdownlint/...` —— `TestParityWithMarkdownlint` 会对着真 markdownlint 的输出报差异

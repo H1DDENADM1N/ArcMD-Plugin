@@ -2,16 +2,18 @@
 
 中文: [README.md](README.md)
 
-A personal collection of [ArcMD](https://github.com/Ciao1019/ArcMD) plugins. Currently there are two plugins: a Markdown linter/fixer and a CJK–Latin spacing helper. A color theme is also included: `style/Chernobyl.json`.
+A personal collection of [ArcMD](https://github.com/Ciao1019/ArcMD) plugins. Currently three plugins: a Markdown linter/fixer, a CJK–Latin spacing helper, and a spell checker (terms / repeated characters / repeated words / full-width letters / English spelling, report-only). A color theme is also included: `style/Chernobyl.json`.
 
 ![](docs/assets/readme/markdownlint.png)
 ![](docs/assets/readme/md-padding.png)
+![](docs/assets/readme/spellcheck.png)
 ![](docs/assets/readme/Chernobyl.png)
 
 | Plugin | What it does | Permissions |
 | --- | --- | --- |
 | `markdownlint` 0.1.0 | 32 rule checks + automatic fixes | `document:read`, `space:read`, `space:write` |
 | `md-padding` 0.1.0 | Adds spaces between CJK and Latin text/digits, rewriting the whole file | `document:read`, `space:read`, `space:write` |
+| `spellcheck` 0.1.0 | Terms, repeated chars/words, full-width letters, English spelling — report-only, with a copyable patch block | `document:read`, `space:read` |
 
 ## Plugin details
 
@@ -51,6 +53,36 @@ Two commands:
 - Leaves inline code, `$formulas$`, link URLs, HTML, frontmatter, and fenced code blocks alone; supports an
   `ignoreWords` allowlist.
 
+### spellcheck: report, never edit
+
+Two commands:
+
+| Command | Behavior | Writes to file? |
+| --- | --- | --- |
+| 拼写检查 (Spell check) | Checks the whole document, outputs a table plus an optional patch block | No |
+| 拼写检查（选区） (Spell check in selection) | Same, but reports only findings inside the selection | No |
+
+- **Five rule kinds**: term casing (`arcmd` → `ArcMD`), doubled characters (`的的`), doubled words (`the the`),
+  full-width letters and digits (`ＡＢＣ１２３`), and English spelling (`recieve` → suggests `receive`).
+- The English dictionary is embedded — 49,568 entries (SCOWL en_US, 191 KB after gzip). camelCase, ALL-CAPS
+  acronyms, tokens containing digits/underscores/dots, and capitalized proper nouns are all skipped; that single
+  trade-off took a 119 KB technical document from 79 findings down to 3.
+- **It never writes**: no `document:write` is requested. Its output is a table plus a patch block
+  (`arcmd.spellcheck.patch` JSON) that you can copy to an agent, or feed to `arcmd mcp`'s `doc_edit`
+  (`mode: patch`, applied as an undoable editor transaction when the document is open).
+- **The word list** is a document in your space (default `拼写检查词表.md`) holding one ```` ```spellcheck ````
+  fenced block with four sections: `[terms]` canonical spellings, `[allow]` never report, `[deny]` always worth a
+  look, `[fix]` wrong → right. Without that document the embedded defaults apply (135 terms, 169 fixes, 218 allowed
+  words), and editing the list does not require reinstalling the plugin. A ready-to-copy starter lives at
+  [`templates/拼写检查词表.md`](templates/拼写检查词表.md); format, default path and validation: see
+  [docs/spellcheck-dict.md](docs/spellcheck-dict.md) (Chinese).
+- **The selection** is measured in UTF-16 code units (the host's `document.Len`, not the bytes the `sdk.Range` comment
+  claims); clicking into the plugin UI drops the highlight but keeps the range, and when no range survives the command
+  falls back to checking the whole document and says so in the title.
+- **Configuration (2 items)**: `maxRows` (cap on report rows and patches, default 200), `dictionary` (path to the list
+  document).
+- Rules, patch-block format, the apply protocol, and 25 acceptance cases: [docs/spellcheck-spec.md](docs/spellcheck-spec.md) (Chinese).
+
 ## Color theme: Chernobyl
 
 `style/Chernobyl.json` is an ArcMD style configuration file; both light and dark palettes live in the same file.
@@ -81,20 +113,24 @@ Ready-made packages are in `dist/`:
 | --- |
 | `dev.arcmd.markdownlint-0.1.0.zip` |
 | `dev.arcmd.md-padding-0.1.0.zip` |
+| `dev.arcmd.spellcheck-0.1.0.zip` |
 
 1. Press `⌘⇧L` to open the library, then select **Plugins** on the left.
 2. Click the **+** button in the upper-right corner (tooltip: "Install plugin from local .zip") and pick one of the
    zips above.
-3. Confirm the permission dialog (both plugins need "read document + read/write space files").
-4. After installation, search the command palette (`⌘K`) for 检查 Markdown 规范, 检查并修复 Markdown, or 中英文排版.
+3. Confirm the permission dialog (markdownlint and md-padding need "read document + read/write space files"; spellcheck
+   only needs "read document + read space files").
+4. After installation, search the command palette (`⌘K`) for 检查 Markdown 规范, 检查并修复 Markdown, 中英文排版, or 拼写检查.
 
 ## Building
 
 ```bash
-bash tools/build.sh                 # Build both plugins as wasip1 wasm
+bash tools/build.sh                 # Build all three plugins as wasip1 wasm
 go test ./...                       # Unit tests + real-wasm end-to-end tests + parity checks against real markdownlint
 go run ./tools/pack                 # Build installable zips into dist/
-go run ./tools/run -plugin plugins/markdownlint -command lint -doc README.md
+go run ./tools/run -plugin plugins/markdownlint -command lint -doc README.md                  # run once, print the Response
+go run ./tools/run -plugin plugins/spellcheck -command check-selection -doc a.md -sel 15:31   # with a selection (UTF-16 units)
+go run ./tools/dictcheck -defaults  # validate word lists (-doc / -dir / -defaults)
 ```
 
 For post-install verification, see **[docs/testing.md](docs/testing.md)** — test files, seven cases, 29 lines of
@@ -112,12 +148,19 @@ sdk/            Plugin-side SDK: ABI frame encoding/decoding, wasmimport wrapper
 plugins/        Plugins (each with arcmd-plugin.json + main.go + plugin.wasm)
   markdownlint/ 32 rules; lint is read-only, lint-fix rewrites the whole file
   md-padding/   CJK↔Latin spacing, rewrites the whole file
+  spellcheck/   Report-only, emits a patch block
+    checker/    Rules (masking, merging, uniqueness, report and patch block) + acceptance tests
+    dict/       Word-list parsing (```spellcheck block) + embedded default list
+    config/     Embedded ⊕ space list → checker.Options
+    encheck/    English dictionary (gospell + gzipped en_US); data/ holds the blob
 tools/
   harness/      Host harness: runs real wasm with wazero, implements arcmd.call / read_result
-  run/          Runs a plugin once from the CLI and prints the Response
+  run/          Runs a plugin once from the CLI and prints the Response (supports -sel)
+  dictcheck/    Validates a word-list document, reporting every file:line error
   pack/         Builds zips (manifest at archive root, entry validation, fixed timestamps for reproducibility)
   manifestcheck/Validates manifests using the rules from internal/plugin/manifest.go
   build.sh      Batch build with GOOS=wasip1 GOARCH=wasm
+templates/      Starter word-list document (generated by dictcheck -emit, copy it into a space)
 dist/           Installable zips
 testdata/       Acceptance samples (lint with markers / clean version / before-and-after spacing) + baseline output from real markdownlint
 ```
@@ -128,8 +171,11 @@ testdata/       Acceptance samples (lint with markers / clean version / before-a
 - The plugins do not modify the ArcMD core; the only exception is a UI change to show the author on installed cards
   (`internal/app/plugins.go`, 7 lines).
 - Plugins run only as `wasm` (wazero / WASI); cgo is forbidden.
-- No `document:write` is requested (the host does not consume `Response.Edits` either); all write-backs go through
-  `space.write_file` with a dirty guard and optimistic concurrency check.
+- No plugin requests `document:write` (the host does not consume `Response.Edits` either). Anything that needs to
+  change a file goes through `space.write_file` with a dirty guard and an optimistic concurrency check; spellcheck
+  does not write at all.
+- A word list can only live in a space **document**: `space.read_file` accepts sync-eligible paths only (Markdown,
+  images, templates) — `.tsv` and `.txt` are unreadable.
 
 ## License
 

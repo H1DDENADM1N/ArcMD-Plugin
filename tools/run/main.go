@@ -11,6 +11,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 
 	"arcmdplugin/tools/harness"
@@ -22,6 +23,7 @@ func main() {
 	docPath := flag.String("doc", "", "file to pass as the open document")
 	spaceDir := flag.String("space", "", "directory to load into the space")
 	argsJSON := flag.String("args", "", "arguments as JSON, as {\"dryRun\":true}")
+	sel := flag.String("sel", "", "selection as start:end in UTF-16 units, as in ArcMD")
 	raw := flag.Bool("raw", false, "print the raw response JSON only")
 	flag.Parse()
 
@@ -54,10 +56,19 @@ func main() {
 			}
 		}
 		host.Space.Files[rel] = string(text)
+		selStart, selEnd := 0, 0
+		if *sel != "" {
+			parts := strings.SplitN(*sel, ":", 2)
+			if len(parts) != 2 {
+				check(fmt.Errorf("-sel wants start:end, got %q", *sel))
+			}
+			selStart, _ = strconv.Atoi(parts[0])
+			selEnd, _ = strconv.Atoi(parts[1])
+		}
 		req["document"] = map[string]any{
 			"path":      rel,
 			"text":      string(text),
-			"selection": map[string]any{"start": 0, "end": 0},
+			"selection": map[string]any{"start": selStart, "end": selEnd},
 		}
 		req["activeSpace"] = "main"
 	}

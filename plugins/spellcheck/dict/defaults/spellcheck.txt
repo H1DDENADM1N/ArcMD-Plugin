@@ -1,0 +1,546 @@
+# 内嵌默认词表。格式与空间里「拼写检查词表.md」中的 ```spellcheck 块完全相同。
+# 想改就在空间里放一份同名文档，同键覆盖、其余合并；不必重新打包插件。
+# 重新生成起始文档：go run ./tools/dictcheck -emit -out templates/拼写检查词表.md
+# 收录原则：只放“一定错”的写法。需要看上下文的（的/地/得、做/作、登录/登陆、
+# 反应/反映、其它/其他）以及普通英文单词的产品名（react/rust/rails…）都不放。
+
+[terms]
+# 规范写法<TAB>变体（逗号或竖线分隔）<TAB>备注
+ArcMD	arcmd,ARCMD
+WebAssembly	webassembly
+GitHub	github,Github
+GitLab	gitlab,Gitlab
+JavaScript	javascript,Javascript
+TypeScript	typescript,Typescript
+YAML	yaml,Yaml
+JSON	json,Json
+XML	xml
+HTML	html
+CSS	css
+HTTP	http
+API	api
+SDK	sdk
+CLI	cli
+URL	url
+URI	uri
+MCP	mcp
+UI	ui
+PDF	pdf
+Markdown	markdown
+macOS	MacOS,macos
+iOS	ios
+Typora	typora
+Docker	docker
+Kubernetes	kubernetes
+Nginx	nginx
+Postgres	postgres
+PostgreSQL	postgresql
+Redis	redis
+SQLite	sqlite
+MySQL	mysql
+MongoDB	mongodb
+Linux	linux
+Ubuntu	ubuntu
+Android	android
+Firefox	firefox
+Safari	safari
+Electron	electron
+OpenAI	openai
+Anthropic	anthropic
+DeepSeek	deepseek
+Figma	figma
+Vue	vue
+Angular	angular
+NodeJS	nodejs
+Deno	deno
+Vite	vite
+Webpack	webpack
+ESLint	eslint
+Prettier	prettier
+Jest	jest
+Vitest	vitest
+Playwright	playwright
+Gradle	gradle
+Jenkins	jenkins
+Terraform	terraform
+Ansible	ansible
+Prometheus	prometheus
+Grafana	grafana
+Kafka	kafka
+RabbitMQ	rabbitmq
+Elasticsearch	elasticsearch
+Lucene	lucene
+Django	django
+Flask	flask
+Laravel	laravel
+Symfony	symfony
+SpringBoot	springboot
+MyBatis	mybatis
+Hibernate	hibernate
+Kotlin	kotlin
+Scala	scala
+Golang	golang
+PHP	php
+Perl	perl
+Lua	lua
+Zig	zig
+Clojure	clojure
+Elixir	elixir
+Erlang	erlang
+Haskell	haskell
+Matlab	matlab
+CMake	cmake
+Ninja	ninja
+Bazel	bazel
+Conda	conda
+Homebrew	homebrew
+Podman	podman
+Vagrant	vagrant
+QEMU	qemu
+VirtualBox	virtualbox
+Xcode	xcode
+VisualStudio	visualstudio
+JetBrains	jetbrains
+PyCharm	pycharm
+IntelliJ	intellij
+VSCode	vscode
+Logseq	logseq
+Trilium	trilium
+SiYuan	siyuan
+Joplin	joplin
+Zotero	zotero
+Calibre	calibre
+Trello	trello
+Asana	asana
+WhatsApp	whatsapp
+WeChat	wechat
+Alipay	alipay
+Taobao	taobao
+Baidu	baidu
+Alibaba	alibaba
+Tencent	tencent
+ByteDance	bytedance
+Huawei	huawei
+Xiaomi	xiaomi
+Azure	azure
+Google	google
+Gmail	gmail
+YouTube	youtube
+Netflix	netflix
+Spotify	spotify
+Shopify	shopify
+Stripe	stripe
+PayPal	paypal
+Cloudflare	cloudflare
+Vercel	vercel
+Netlify	netlify
+Heroku	heroku
+DigitalOcean	digitalocean
+WordPress	wordpress
+Drupal	drupal
+Discourse	discourse
+Mastodon	mastodon
+Bluesky	bluesky
+
+[allow]
+# 词典（SCOWL en_US，49,568 词）不认识的技术词与自造词。
+# 与 [terms] 重复的条目已去掉：allow 一票否决，会连术语修正一起压掉。
+# 构建与工具链
+cgo
+wasm
+wazero
+toolchain
+prebuilt
+npm
+pnpm
+yarn
+gitignore
+gitattributes
+dotfile
+dotfiles
+monorepo
+changelog
+deprecation
+deprecated
+semver
+lockfile
+worktree
+mergeable
+rebasing
+gofmt
+golangci
+govet
+modcache
+vendor
+esbuild
+minifier
+polyfill
+transpiler
+transpile
+transpiled
+hotreload
+deadcode
+tree
+shaking
+typeahead
+incremental
+# 文档与编辑
+frontmatter
+wikilink
+wikilinks
+backlink
+backlinks
+transclusion
+callout
+callouts
+markdownlint
+readme
+webview
+ripgrep
+gzip
+shadcn
+tooltip
+popover
+dropdown
+breadcrumb
+breadcrumbs
+checkbox
+checkboxes
+lightbox
+zoomable
+undoable
+keycap
+keycaps
+hotkey
+hotkeys
+keymap
+sidebar
+toolbar
+scrollbar
+viewport
+modal
+autosave
+autosaves
+autoload
+autolink
+autolinks
+autocomplete
+autocompletes
+relink
+relinking
+blockquote
+footnote
+footnotes
+tasklist
+kanban
+dataview
+excalidraw
+mermaid
+codeblock
+snippet
+snippets
+# 代码与运行时
+goroutine
+mutex
+idempotent
+idempotency
+middleware
+webhook
+webhooks
+endpoint
+endpoints
+substring
+unicode
+ascii
+utf8
+utf16
+regex
+regexp
+glob
+stdin
+stdout
+stderr
+argv
+repo
+repos
+gist
+squash
+upstream
+downstream
+runtime
+concurrency
+serializable
+nullable
+deserialize
+deserialization
+serialize
+serialization
+boolean
+integer
+float
+double
+stringify
+bitmask
+checksum
+checksums
+protobuf
+grpc
+websocket
+websockets
+httpx
+localhost
+ipv6
+ipv4
+macaddr
+namespace
+namespaces
+subdomain
+subdomains
+hostnames
+proxying
+mtls
+oauth
+jwt
+hmac
+base64
+urlencode
+urldecode
+percentencode
+# 描述性衍生词（词典只有词根）
+stateful
+stateless
+natively
+losslessly
+latency
+throughput
+telemetry
+multitenant
+multithread
+singlethread
+nonblocking
+blocking
+pluggable
+configurable
+customizable
+extendable
+maintainable
+testability
+observability
+debuggability
+reproducibility
+scalability
+availability
+durability
+# 缩写与符号名（小写形式词典不认识）
+lang
+rect
+rgb
+rgba
+ime
+gib
+ctrl
+esc
+tab
+ssh
+https
+jsonl
+yml
+toml
+ini
+tsv
+sql
+nosql
+crud
+uuid
+guid
+sha
+md5
+aes
+rsa
+dns
+dhcp
+tcp
+udp
+icmp
+osi
+vlan
+vpn
+nat
+lan
+wan
+
+[deny]
+# 永远值得看一眼的词：口头禅、团队禁用表述。只报不改。
+# 默认留空——这是个人偏好，不该由插件替你决定。
+
+[fix]
+# 词级混淆，命中的建议需要你点头才会应用。只放“一定错”的写法。
+再接再励	再接再厉
+按耐不住	按捺不住
+甘败下风	甘拜下风
+一愁莫展	一筹莫展
+默守成规	墨守成规
+迫不急待	迫不及待
+一如继往	一如既往
+出奇不意	出其不意
+鬼鬼崇崇	鬼鬼祟祟
+汗流夹背	汗流浃背
+娇揉造作	矫揉造作
+竭泽而鱼	竭泽而渔
+脍灸人口	脍炙人口
+名列前矛	名列前茅
+明火执杖	明火执仗
+莫明其妙	莫名其妙
+青出于兰	青出于蓝
+如火如茶	如火如荼
+煞废苦心	煞费苦心
+谈笑风声	谈笑风生
+提心掉胆	提心吊胆
+挺而走险	铤而走险
+委屈求全	委曲求全
+无精打彩	无精打采
+相形见拙	相形见绌
+兴高彩烈	兴高采烈
+一诺千斤	一诺千金
+异口同生	异口同声
+有条不絮	有条不紊
+与日具增	与日俱增
+欲盖弥张	欲盖弥彰
+张灯结采	张灯结彩
+针贬时弊	针砭时弊
+震憾	震撼
+安份守己	安分守己
+按步就班	按部就班
+黯然消魂	黯然销魂
+卑躬曲膝	卑躬屈膝
+变本加利	变本加厉
+别出新裁	别出心裁
+不落巢臼	不落窠臼
+不能自己	不能自已
+不醒人事	不省人事
+沧茫	苍茫
+趁心如意	称心如意
+承前起后	承前启后
+重蹈复辙	重蹈覆辙
+吹毛求次	吹毛求疵
+垂延三尺	垂涎三尺
+唇枪舌箭	唇枪舌剑
+独辟溪径	独辟蹊径
+断章取意	断章取义
+对薄公堂	对簿公堂
+烦燥	烦躁
+分道扬标	分道扬镳
+风驰电挚	风驰电掣
+逢场做戏	逢场作戏
+浮想联篇	浮想联翩
+甘之如怡	甘之如饴
+高屋建领	高屋建瓴
+各行其事	各行其是
+功亏一匮	功亏一篑
+海市晨楼	海市蜃楼
+和霭	和蔼
+虎视耽耽	虎视眈眈
+计日呈功	计日程功
+既往不究	既往不咎
+佳宾	嘉宾
+骄奢淫佚	骄奢淫逸
+接种而至	接踵而至
+金璧辉煌	金碧辉煌
+苦心孤意	苦心孤诣
+夸夸奇谈	夸夸其谈
+滥芋充数	滥竽充数
+力挽狂烂	力挽狂澜
+利兵秣马	厉兵秣马
+连篇累读	连篇累牍
+慢不经心	漫不经心
+毛骨耸然	毛骨悚然
+没精打彩	没精打采
+目不瑕接	目不暇接
+南辕北撤	南辕北辙
+甜言密语	甜言蜜语
+推波助烂	推波助澜
+万赖俱寂	万籁俱寂
+闻过饰非	文过饰非
+五采缤纷	五彩缤纷
+相辅相承	相辅相成
+循规导矩	循规蹈矩
+言简意该	言简意赅
+眼花撩乱	眼花缭乱
+抑扬顿措	抑扬顿挫
+渊远流长	源远流长
+张惶失措	张皇失措
+置若网闻	置若罔闻
+中流抵柱	中流砥柱
+蛛丝蚂迹	蛛丝马迹
+追根朔源	追根溯源
+自抱自弃	自暴自弃
+纵横俾阖	纵横捭阖
+不冀而飞	不翼而飞
+苍海桑田	沧海桑田
+缠绵悱侧	缠绵悱恻
+恶耗	噩耗
+发人深醒	发人深省
+飞皇腾达	飞黄腾达
+非夷所思	匪夷所思
+工亏一篑	功亏一篑
+合盘托出	和盘托出
+集腋成球	集腋成裘
+坚贞不逾	坚贞不渝
+谨小甚微	谨小慎微
+克尽职守	恪尽职守
+滥竽冲数	滥竽充数
+令行静止	令行禁止
+旁证博引	旁征博引
+披星带月	披星戴月
+千锤百练	千锤百炼
+黔驴计穷	黔驴技穷
+轻歌漫舞	轻歌曼舞
+锐不可挡	锐不可当
+生灵涂碳	生灵涂炭
+通辑	通缉
+消毁	销毁
+欣尝	欣赏
+修茸	修葺
+延申	延伸
+源渊	渊源
+再所不惜	在所不惜
+蒸气	蒸汽
+直接了当	直截了当
+柱着	拄着
+专研	钻研
+装钉	装订
+自栩	自诩
+综和	综合
+坐阵	坐镇
+以经	已经
+因该	应该
+建意	建议
+座落	坐落
+既使	即使
+报消	报销
+磋砣	蹉跎
+防犯	防范
+复盖	覆盖
+高梁	高粱
+惯彻	贯彻
+寒喧	寒暄
+涵概	涵盖
+哗众取庞	哗众取宠
+急待	亟待
+藉口	借口
+娇健	矫健
+焦燥	焦躁
+精萃	精粹
+刻划	刻画
+脉博	脉搏
+偶而	偶尔
+配付	配发
+拼揍	拼凑
+签定	签订
+顺叙	顺序
+撕杀	厮杀
+所向披糜	所向披靡
+体帖	体贴
+一如反顾	义无反顾
+迎和	迎合
+走头无路	走投无路
