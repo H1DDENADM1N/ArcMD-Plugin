@@ -4,13 +4,40 @@ English: [README_en.md](README_en.md)
 
 个人自用的 [ArcMD](https://github.com/Ciao1019/ArcMD) 插件合集。目前三个插件：md 语法检查与修复；中英混排补空格；拼写检查（术语 / 重字 / 重词 / 全角 / 英文拼写，只报不改）。另外提供一份配色主题：`style\Chernobyl.json`
 
-![](docs/assets/readme/markdownlint.png) ![](docs/assets/readme/md-padding.png) ![](docs/assets/readme/spellcheck.png) ![](docs/assets/readme/Chernobyl.png)
+| 插件截图 | | |
+| --- | --- | --- |
+| ![markdownlint](docs/assets/readme/markdownlint.png) | ![md-padding](docs/assets/readme/md-padding.png) | ![spellcheck](docs/assets/readme/spellcheck.png) |
+
+| 主题截图 |
+| --- |
+| ![Chernobyl 主题](docs/assets/readme/Chernobyl.png) |
 
 | 插件 | 作用 | 权限 |
 | --- | --- | --- |
 | `markdownlint` 0.1.0 | 32 条规则检查 + 自动修复 | `document:read`、`space:read`、`space:write` |
 | `md-padding` 0.1.0 | 中文与英文/数字之间补空格，整文件写回 | `document:read`、`space:read`、`space:write` |
 | `spellcheck` 0.1.0 | 术语 / 重字 / 重词 / 全角 / 英文拼写，只报不改，输出可复制的补丁块 | `document:read`、`space:read` |
+
+## 下载
+
+| 文件 | 用途 | 来源 |
+| --- | --- | --- |
+| [dev.arcmd.markdownlint-0.1.0.zip](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/download/v0.1.0/dev.arcmd.markdownlint-0.1.0.zip) | md 语法检查 + 自动修复 | [v0.1.0](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/tag/v0.1.0) |
+| [dev.arcmd.md-padding-0.1.0.zip](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/download/v0.1.0/dev.arcmd.md-padding-0.1.0.zip) | 中英混排补空格 | [v0.1.0](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/tag/v0.1.0) |
+| [dev.arcmd.spellcheck-0.1.0.zip](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/download/spellcheck-v0.1.0/dev.arcmd.spellcheck-0.1.0.zip) | 拼写检查（只报不改） | [spellcheck-v0.1.0](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/tag/spellcheck-v0.1.0) |
+| [拼写检查词表.md](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/download/spellcheck-v0.1.0/spellcheck-wordlist.md) | 可选词表模板。下载名是 `spellcheck-wordlist.md`（GitHub 不允许中文附件名），拷进空间根后改回 `拼写检查词表.md` | [spellcheck-v0.1.0](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/tag/spellcheck-v0.1.0) |
+| [Chernobyl.json](https://raw.githubusercontent.com/H1DDENADM1N/ArcMD-Plugin/main/style/Chernobyl.json) | 配色主题 | 仓库 `style/Chernobyl.json`，未作为 release 附件 |
+
+> `dist/` 下的 zip 与上面 release 附件是同一份；不用单独下载 `plugin.wasm`。
+
+## 安装
+
+现成的包也在 `dist/`：
+
+1. `⌘⇧L` 打开「资料库」，左侧选「插件」
+2. 点右上角 **＋**（提示"从本地安装插件 (.zip)"），选下载表格里的 zip
+3. 确认权限弹窗（markdownlint / md-padding 要「读文档 + 读写空间文件」，spellcheck 只要「读文档 + 读空间文件」）
+4. 装好后在命令栏 `⌘K` 搜「检查 Markdown 规范」「检查并修复 Markdown」「中英文排版」「拼写检查」
 
 ## 插件说明
 
@@ -85,21 +112,6 @@ English: [README_en.md](README_en.md)
 | `textColors.*`、`cellFills.*` | 六色文字与对应单元格底色 |
 | `boldWeight`、`headingWeight`、`tableAlign`、`tableHeaderAlign` | 字重与表格对齐方式 |
 
-## 安装
-
-现成的包在 `dist/`：
-
-| 文件 |
-| --- |
-| `dev.arcmd.markdownlint-0.1.0.zip` |
-| `dev.arcmd.md-padding-0.1.0.zip` |
-| `dev.arcmd.spellcheck-0.1.0.zip` |
-
-1. `⌘⇧L` 打开「资料库」，左侧选「插件」
-2. 点右上角 **＋**（提示"从本地安装插件 (.zip)"），选上面的 zip
-3. 确认权限弹窗（markdownlint / md-padding 要「读文档 + 读写空间文件」，spellcheck 只要「读文档 + 读空间文件」）
-4. 装好后在命令栏 `⌘K` 搜「检查 Markdown 规范」「检查并修复 Markdown」「中英文排版」「拼写检查」
-
 ## 构建
 
 ```bash
@@ -107,7 +119,7 @@ bash tools/build.sh                 # 构建三个插件为 wasip1 wasm
 go test ./...                       # 单测 + 真实 wasm 端到端 + 与真 markdownlint 对拍
 go run ./tools/pack                 # 打成可安装的 zip，输出到 dist/
 go run ./tools/run -plugin plugins/markdownlint -command lint -doc README.md    # 命令行跑一次，看 Response
-go run ./tools/run -plugin plugins/spellcheck -command check-selection -doc a.md -sel 15:31   # 带选区（UTF-16 码元）
+go run ./tools/run -plugin plugins/spellcheck -command check-selection -doc testdata/spellcheck/issues.md -sel 8:37   # 带选区（UTF-16 码元）
 go run ./tools/dictcheck -defaults  # 校验词表（-doc / -dir / -defaults）
 ```
 

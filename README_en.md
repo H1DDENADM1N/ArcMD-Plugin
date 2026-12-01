@@ -4,16 +4,42 @@
 
 A personal collection of [ArcMD](https://github.com/Ciao1019/ArcMD) plugins. Currently three plugins: a Markdown linter/fixer, a CJK–Latin spacing helper, and a spell checker (terms / repeated characters / repeated words / full-width letters / English spelling, report-only). A color theme is also included: `style/Chernobyl.json`.
 
-![](docs/assets/readme/markdownlint.png)
-![](docs/assets/readme/md-padding.png)
-![](docs/assets/readme/spellcheck.png)
-![](docs/assets/readme/Chernobyl.png)
+| Plugin screenshots | | |
+| --- | --- | --- |
+| ![markdownlint](docs/assets/readme/markdownlint.png) | ![md-padding](docs/assets/readme/md-padding.png) | ![spellcheck](docs/assets/readme/spellcheck.png) |
+
+| Theme screenshot |
+| --- |
+| ![Chernobyl theme](docs/assets/readme/Chernobyl.png) |
 
 | Plugin | What it does | Permissions |
 | --- | --- | --- |
 | `markdownlint` 0.1.0 | 32 rule checks + automatic fixes | `document:read`, `space:read`, `space:write` |
 | `md-padding` 0.1.0 | Adds spaces between CJK and Latin text/digits, rewriting the whole file | `document:read`, `space:read`, `space:write` |
 | `spellcheck` 0.1.0 | Terms, repeated chars/words, full-width letters, English spelling — report-only, with a copyable patch block | `document:read`, `space:read` |
+
+## Download
+
+| File | What it is | Source |
+| --- | --- | --- |
+| [dev.arcmd.markdownlint-0.1.0.zip](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/download/v0.1.0/dev.arcmd.markdownlint-0.1.0.zip) | Markdown lint + automatic fixes | [v0.1.0](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/tag/v0.1.0) |
+| [dev.arcmd.md-padding-0.1.0.zip](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/download/v0.1.0/dev.arcmd.md-padding-0.1.0.zip) | CJK–Latin spacing | [v0.1.0](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/tag/v0.1.0) |
+| [dev.arcmd.spellcheck-0.1.0.zip](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/download/spellcheck-v0.1.0/dev.arcmd.spellcheck-0.1.0.zip) | Spell check (report-only) | [spellcheck-v0.1.0](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/tag/spellcheck-v0.1.0) |
+| [拼写检查词表.md](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/download/spellcheck-v0.1.0/spellcheck-wordlist.md) | Optional starter word list. Downloads as `spellcheck-wordlist.md` (GitHub rejects non-ASCII asset names); rename it to `拼写检查词表.md` when you copy it into the space root | [spellcheck-v0.1.0](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/tag/spellcheck-v0.1.0) |
+| [Chernobyl.json](https://raw.githubusercontent.com/H1DDENADM1N/ArcMD-Plugin/main/style/Chernobyl.json) | Color theme | Repo file `style/Chernobyl.json`; not attached to a release |
+
+> The zips in `dist/` are identical to the release assets above; there is no need to download `plugin.wasm` separately.
+
+## Installation
+
+Ready-made packages are also in `dist/`:
+
+1. Press `⌘⇧L` to open the library, then select **Plugins** on the left.
+2. Click the **+** button in the upper-right corner (tooltip: "Install plugin from local .zip") and pick one of the
+   zips from the download table.
+3. Confirm the permission dialog (markdownlint and md-padding need "read document + read/write space files"; spellcheck
+   only needs "read document + read space files").
+4. After installation, search the command palette (`⌘K`) for 检查 Markdown 规范, 检查并修复 Markdown, 中英文排版, or 拼写检查.
 
 ## Plugin details
 
@@ -53,7 +79,7 @@ Two commands:
 - Leaves inline code, `$formulas$`, link URLs, HTML, frontmatter, and fenced code blocks alone; supports an
   `ignoreWords` allowlist.
 
-### spellcheck: report, never edit
+### spellcheck: spell check, report-only
 
 Two commands:
 
@@ -105,23 +131,6 @@ Two commands:
 | `textColors.*`, `cellFills.*` | The six text colors and matching cell background colors |
 | `boldWeight`, `headingWeight`, `tableAlign`, `tableHeaderAlign` | Font weights and table alignment |
 
-## Installation
-
-Ready-made packages are in `dist/`:
-
-| File |
-| --- |
-| `dev.arcmd.markdownlint-0.1.0.zip` |
-| `dev.arcmd.md-padding-0.1.0.zip` |
-| `dev.arcmd.spellcheck-0.1.0.zip` |
-
-1. Press `⌘⇧L` to open the library, then select **Plugins** on the left.
-2. Click the **+** button in the upper-right corner (tooltip: "Install plugin from local .zip") and pick one of the
-   zips above.
-3. Confirm the permission dialog (markdownlint and md-padding need "read document + read/write space files"; spellcheck
-   only needs "read document + read space files").
-4. After installation, search the command palette (`⌘K`) for 检查 Markdown 规范, 检查并修复 Markdown, 中英文排版, or 拼写检查.
-
 ## Building
 
 ```bash
@@ -129,7 +138,7 @@ bash tools/build.sh                 # Build all three plugins as wasip1 wasm
 go test ./...                       # Unit tests + real-wasm end-to-end tests + parity checks against real markdownlint
 go run ./tools/pack                 # Build installable zips into dist/
 go run ./tools/run -plugin plugins/markdownlint -command lint -doc README.md                  # run once, print the Response
-go run ./tools/run -plugin plugins/spellcheck -command check-selection -doc a.md -sel 15:31   # with a selection (UTF-16 units)
+go run ./tools/run -plugin plugins/spellcheck -command check-selection -doc testdata/spellcheck/issues.md -sel 8:37   # with a selection (UTF-16 units)
 go run ./tools/dictcheck -defaults  # validate word lists (-doc / -dir / -defaults)
 ```
 
