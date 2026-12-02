@@ -4,9 +4,10 @@
 
 A personal collection of [ArcMD](https://github.com/Ciao1019/ArcMD) plugins. Currently four plugins: a Markdown linter/fixer, a CJK–Latin spacing helper, a spell checker (terms / repeated characters / repeated words / full-width letters / English spelling, report-only), and a forced line wrapper (breaks over-long body lines at word boundaries, with dictionary-based Chinese segmentation). A color theme is also included: `style/Chernobyl.json`.
 
-| Plugin screenshots | | |
-| --- | --- | --- |
-| ![markdownlint](docs/assets/readme/markdownlint.png) | ![md-padding](docs/assets/readme/md-padding.png) | ![spellcheck](docs/assets/readme/spellcheck.png) |
+| Plugin screenshots | | | |
+| --- | --- | --- | --- |
+| markdownlint | md-padding | spellcheck | force-wrap |
+| ![markdownlint](docs/assets/readme/markdownlint.png) | ![md-padding](docs/assets/readme/md-padding.png) | ![spellcheck](docs/assets/readme/spellcheck.png) | ![force-wrap](docs/assets/readme/force-wrap.png) |
 
 | Theme screenshot |
 | --- |

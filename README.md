@@ -4,9 +4,10 @@ English: [README_en.md](README_en.md)
 
 个人自用的 [ArcMD](https://github.com/Ciao1019/ArcMD) 插件合集。目前四个插件：md 语法检查与修复；中英混排补空格；拼写检查（术语 / 重字 / 重词 / 全角 / 英文拼写，只报不改）；强制换行（按词级把超长正文行断行，中文走词典分词）。另外提供一份配色主题：`style\Chernobyl.json`
 
-| 插件截图 | | |
-| --- | --- | --- |
-| ![markdownlint](docs/assets/readme/markdownlint.png) | ![md-padding](docs/assets/readme/md-padding.png) | ![spellcheck](docs/assets/readme/spellcheck.png) |
+| 插件截图 | | | |
+| --- | --- | --- | --- |
+| markdownlint | md-padding | spellcheck | force-wrap |
+| ![markdownlint](docs/assets/readme/markdownlint.png) | ![md-padding](docs/assets/readme/md-padding.png) | ![spellcheck](docs/assets/readme/spellcheck.png) |![force-wrap](docs/assets/readme/force-wrap.png) |
 
 | 主题截图 |
 | --- |
