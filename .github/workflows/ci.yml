@@ -24,14 +24,14 @@ jobs:
       - name: Vet
         run: go vet ./...
 
+      - name: Build WASI plugins
+        run: bash tools/build.sh
+
       - name: Test
         run: go test ./...
 
       - name: Validate shipped word list
         run: go run ./tools/dictcheck -defaults
-
-      - name: Build WASI plugins
-        run: bash tools/build.sh
 
       - name: Pack installable zips
         run: go run ./tools/pack
