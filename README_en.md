@@ -28,7 +28,15 @@ A personal collection of [ArcMD](https://github.com/Ciao1019/ArcMD) plugins. Cur
 | [拼写检查词表.md](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/download/spellcheck-v0.1.0/spellcheck-wordlist.md) | Optional starter word list. Downloads as `spellcheck-wordlist.md` (GitHub rejects non-ASCII asset names); rename it to `拼写检查词表.md` when you copy it into the space root | [spellcheck-v0.1.0](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/tag/spellcheck-v0.1.0) |
 | [Chernobyl.json](https://raw.githubusercontent.com/H1DDENADM1N/ArcMD-Plugin/main/style/Chernobyl.json) | Color theme | Repo file `style/Chernobyl.json`; not attached to a release |
 
-> The zips in `dist/` are identical to the release assets above; there is no need to download `plugin.wasm` separately.
+> The zips in `dist/` are rebuilt from the current source and **may not be byte-identical to the release assets** (manifest line endings and Go toolchain patch releases both change the digest). Treat the SHA-256 values published on the Release page as authoritative. `plugin.wasm` is already inside each zip; there is no separate download.
+>
+> Current release asset SHA-256:
+>
+> | Asset | SHA-256 |
+> | --- | --- |
+> | `dev.arcmd.markdownlint-0.1.0.zip` | `cc361d922223dada226e6e7c97d8143a1d339ab44f26c44e9ec851a414ebd66a` |
+> | `dev.arcmd.md-padding-0.1.0.zip` | `06e0cf2383817b8dff4ed93be11d470bd283a7ca65e199281929a5be833ba097` |
+> | `dev.arcmd.spellcheck-0.1.0.zip` | `3a9f7689196c8d66bfdc0dbb1f32c73bb68ef752e3c1e3acf7f2dc1f1e17a95e` |
 
 ## Installation
 

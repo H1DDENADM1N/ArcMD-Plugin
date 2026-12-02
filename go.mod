@@ -1,6 +1,6 @@
 module arcmdplugin
 
-go 1.27
+go 1.24
 
 require github.com/client9/gospell v0.9.2
 

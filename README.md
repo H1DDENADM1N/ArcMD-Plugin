@@ -28,7 +28,15 @@ English: [README_en.md](README_en.md)
 | [拼写检查词表.md](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/download/spellcheck-v0.1.0/spellcheck-wordlist.md) | 可选词表模板。下载名是 `spellcheck-wordlist.md`（GitHub 不允许中文附件名），拷进空间根后改回 `拼写检查词表.md` | [spellcheck-v0.1.0](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/tag/spellcheck-v0.1.0) |
 | [Chernobyl.json](https://raw.githubusercontent.com/H1DDENADM1N/ArcMD-Plugin/main/style/Chernobyl.json) | 配色主题 | 仓库 `style/Chernobyl.json`，未作为 release 附件 |
 
-> `dist/` 下的 zip 与上面 release 附件是同一份；不用单独下载 `plugin.wasm`。
+> `dist/*.zip` 是按当前源码在本地重新构建的产物，**可能与 release 附件不是逐字节相同**（manifest 行尾、Go 工具链补丁版本都会改变哈希）。请以 Release 页面公布的 SHA-256 为准；`plugin.wasm` 已包含在 zip 中，不用单独下载。
+>
+> 当前 release 附件 SHA-256：
+>
+> | 附件 | SHA-256 |
+> | --- | --- |
+> | `dev.arcmd.markdownlint-0.1.0.zip` | `cc361d922223dada226e6e7c97d8143a1d339ab44f26c44e9ec851a414ebd66a` |
+> | `dev.arcmd.md-padding-0.1.0.zip` | `06e0cf2383817b8dff4ed93be11d470bd283a7ca65e199281929a5be833ba097` |
+> | `dev.arcmd.spellcheck-0.1.0.zip` | `3a9f7689196c8d66bfdc0dbb1f32c73bb68ef752e3c1e3acf7f2dc1f1e17a95e` |
 
 ## 安装
 
