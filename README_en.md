@@ -2,16 +2,17 @@
 
 中文: [README.md](README.md)
 
-A personal collection of [ArcMD](https://github.com/Ciao1019/ArcMD) plugins. Currently four plugins: a Markdown linter/fixer, a CJK–Latin spacing helper, a spell checker (terms / repeated characters / repeated words / full-width letters / English spelling, report-only), and a forced line wrapper (breaks over-long body lines at word boundaries, with dictionary-based Chinese segmentation). A color theme is also included: `style/Chernobyl.json`.
+A personal collection of [ArcMD](https://github.com/Ciao1019/ArcMD) plugins. Currently four plugins: a Markdown linter/fixer, a CJK–Latin spacing helper, a spell checker (terms / repeated characters / repeated words / full-width letters / English spelling, report-only), and a forced line wrapper (breaks over-long body lines at word boundaries, with dictionary-based Chinese segmentation). Four color themes are also included in `style/`: `Chernobyl.json`, `Blackout.json`, `BlackoutGamer.json`, and `ChernobylBlue.json`.
 
 | Plugin screenshots | | | |
 | --- | --- | --- | --- |
 | markdownlint | md-padding | spellcheck | force-wrap |
 | ![markdownlint](docs/assets/readme/markdownlint.png) | ![md-padding](docs/assets/readme/md-padding.png) | ![spellcheck](docs/assets/readme/spellcheck.png) | ![force-wrap](docs/assets/readme/force-wrap.png) |
 
-| Theme screenshot |
-| --- |
-| ![Chernobyl theme](docs/assets/readme/Chernobyl.png) |
+| Theme screenshots | | | |
+| --- | --- | --- | --- |
+| Chernobyl | Blackout | BlackoutGamer | ChernobylBlue |
+| ![Chernobyl theme](docs/assets/readme/Chernobyl.png) | ![Blackout theme](docs/assets/readme/Blackout.png) | ![BlackoutGamer theme](docs/assets/readme/BlackoutGamer.png) | ![ChernobylBlue theme](docs/assets/readme/ChernobylBlue.png) |
 
 | Plugin | What it does | Permissions |
 | --- | --- | --- |
@@ -30,7 +31,10 @@ A personal collection of [ArcMD](https://github.com/Ciao1019/ArcMD) plugins. Cur
 | [拼写检查词表.md](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/download/dev.arcmd.spellcheck-v0.1.1/spellcheck-wordlist.md) | Optional starter word list. Downloads as `spellcheck-wordlist.md` (GitHub rejects non-ASCII asset names); rename it to `拼写检查词表.md` when you copy it into the space root | [dev.arcmd.spellcheck-v0.1.1](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/tag/dev.arcmd.spellcheck-v0.1.1) |
 | [dev.arcmd.force-wrap-0.1.0.zip](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/download/dev.arcmd.force-wrap-v0.1.0/dev.arcmd.force-wrap-0.1.0.zip) | Word-boundary forced line wrapping | [dev.arcmd.force-wrap-v0.1.0](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/tag/dev.arcmd.force-wrap-v0.1.0) |
 | [强制换行词表.md](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/download/dev.arcmd.force-wrap-v0.1.0/force-wrap-wordlist.md) | Optional starter word list. Downloads as `force-wrap-wordlist.md` (GitHub rejects non-ASCII asset names); rename it to `强制换行词表.md` when you copy it into the space root | [dev.arcmd.force-wrap-v0.1.0](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/tag/dev.arcmd.force-wrap-v0.1.0) |
-| [Chernobyl.json](https://raw.githubusercontent.com/H1DDENADM1N/ArcMD-Plugin/main/style/Chernobyl.json) | Color theme | Repo file `style/Chernobyl.json`; not attached to a release |
+| [Chernobyl.json](https://raw.githubusercontent.com/H1DDENADM1N/ArcMD-Plugin/main/style/Chernobyl.json) | Color theme (dark green, from Chernobyl) | Repo file `style/Chernobyl.json`; not attached to a release |
+| [Blackout.json](https://raw.githubusercontent.com/H1DDENADM1N/ArcMD-Plugin/main/style/Blackout.json) | Color theme (orange, from blackout) | Repo file `style/Blackout.json`; not attached to a release |
+| [BlackoutGamer.json](https://raw.githubusercontent.com/H1DDENADM1N/ArcMD-Plugin/main/style/BlackoutGamer.json) | Color theme (purple, from blackout-gamer) | Repo file `style/BlackoutGamer.json`; not attached to a release |
+| [ChernobylBlue.json](https://raw.githubusercontent.com/H1DDENADM1N/ArcMD-Plugin/main/style/ChernobylBlue.json) | Color theme (blue, from chernobyl-blue) | Repo file `style/ChernobylBlue.json`; not attached to a release |
 
 > The zips in `dist/` are rebuilt from the current source and **may not be byte-identical to the release assets** (manifest line endings and Go toolchain patch releases both change the digest). Treat the SHA-256 values published on the Release page as authoritative. `plugin.wasm` is already inside each zip; there is no separate download.
 >
@@ -139,15 +143,24 @@ Two commands:
 - **Configuration (5 items)**: `maxChars` (line limit, default 80), `countBy` (`displayWidth` / `codePoints`), `breakMode` (`hard` / `backslash` / `soft`), `skipStructural` (skip structural lines, on by default), `dictionary` (word-list document path). With code-point counting, consider lowering the limit to 50–60.
 - Acceptance fixtures live in `testdata/forcewrap/`; the byte-exact expected output is pinned in `plugins/forcewrap/golden_test.go`.
 
-## Color theme: Chernobyl
+## Color themes
 
-`style/Chernobyl.json` is an ArcMD style configuration file; both light and dark palettes live in the same file.
+Four ArcMD style configuration files are provided in `style/`, all ported from Typora's obscurefreeman themes. Each file contains both the light and dark palettes.
+
+| File | Dark accent | Source theme |
+| --- | --- | --- |
+| `Chernobyl.json` | dark green `#91FFC8` | `chernobyl.css` |
+| `Blackout.json` | orange `#FF9100` | `blackout.css` |
+| `BlackoutGamer.json` | purple `#A391FF` | `blackout-gamer.css` |
+| `ChernobylBlue.json` | blue `#4A89DC` | `chernobyl-blue.css` |
+
+All four share the same light palette (ArcMD's default light colors); only the dark palettes differ. Global settings such as bold/heading weights and table alignment are also identical.
 
 ### Usage
 
 1. Open **Settings → Appearance → Toolbar & Style → "Open style configuration file"**. You can also search for the
    same command in the command palette with `⌘K`.
-2. Replace the contents with `style/Chernobyl.json`.
+2. Replace the contents with your chosen file (e.g. `style/Blackout.json`).
 3. Click **"Reload style configuration"**.
 
 ### Colors

@@ -2,16 +2,17 @@
 
 English: [README_en.md](README_en.md)
 
-个人自用的 [ArcMD](https://github.com/Ciao1019/ArcMD) 插件合集。目前四个插件：md 语法检查与修复；中英混排补空格；拼写检查（术语 / 重字 / 重词 / 全角 / 英文拼写，只报不改）；强制换行（按词级把超长正文行断行，中文走词典分词）。另外提供一份配色主题：`style\Chernobyl.json`
+个人自用的 [ArcMD](https://github.com/Ciao1019/ArcMD) 插件合集。目前四个插件：md 语法检查与修复；中英混排补空格；拼写检查（术语 / 重字 / 重词 / 全角 / 英文拼写，只报不改）；强制换行（按词级把超长正文行断行，中文走词典分词）。另外提供四份配色主题：`style\` 下的 `Chernobyl.json`、`Blackout.json`、`BlackoutGamer.json`、`ChernobylBlue.json`
 
 | 插件截图 | | | |
 | --- | --- | --- | --- |
 | markdownlint | md-padding | spellcheck | force-wrap |
 | ![markdownlint](docs/assets/readme/markdownlint.png) | ![md-padding](docs/assets/readme/md-padding.png) | ![spellcheck](docs/assets/readme/spellcheck.png) |![force-wrap](docs/assets/readme/force-wrap.png) |
 
-| 主题截图 |
-| --- |
-| ![Chernobyl 主题](docs/assets/readme/Chernobyl.png) |
+| 主题截图 | | | |
+| --- | --- | --- | --- |
+| Chernobyl | Blackout | BlackoutGamer | ChernobylBlue |
+| ![Chernobyl 主题](docs/assets/readme/Chernobyl.png) | ![Blackout 主题](docs/assets/readme/Blackout.png) | ![BlackoutGamer 主题](docs/assets/readme/BlackoutGamer.png) | ![ChernobylBlue 主题](docs/assets/readme/ChernobylBlue.png) |
 
 | 插件 | 作用 | 权限 |
 | --- | --- | --- |
@@ -30,7 +31,10 @@ English: [README_en.md](README_en.md)
 | [拼写检查词表.md](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/download/dev.arcmd.spellcheck-v0.1.1/spellcheck-wordlist.md) | 可选词表模板。下载名是 `spellcheck-wordlist.md`（GitHub 不允许中文附件名），拷进空间根后改回 `拼写检查词表.md` | [dev.arcmd.spellcheck-v0.1.1](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/tag/dev.arcmd.spellcheck-v0.1.1) |
 | [dev.arcmd.force-wrap-0.1.0.zip](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/download/dev.arcmd.force-wrap-v0.1.0/dev.arcmd.force-wrap-0.1.0.zip) | 按词级强制换行 | [dev.arcmd.force-wrap-v0.1.0](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/tag/dev.arcmd.force-wrap-v0.1.0) |
 | [强制换行词表.md](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/download/dev.arcmd.force-wrap-v0.1.0/force-wrap-wordlist.md) | 可选外置词表模板。下载名是 `force-wrap-wordlist.md`（GitHub 不允许中文附件名），拷进空间根后改回 `强制换行词表.md` | [dev.arcmd.force-wrap-v0.1.0](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/tag/dev.arcmd.force-wrap-v0.1.0) |
-| [Chernobyl.json](https://raw.githubusercontent.com/H1DDENADM1N/ArcMD-Plugin/main/style/Chernobyl.json) | 配色主题 | 仓库 `style/Chernobyl.json`，未作为 release 附件 |
+| [Chernobyl.json](https://raw.githubusercontent.com/H1DDENADM1N/ArcMD-Plugin/main/style/Chernobyl.json) | 配色主题（墨绿，原 Chernobyl） | 仓库 `style/Chernobyl.json`，未作为 release 附件 |
+| [Blackout.json](https://raw.githubusercontent.com/H1DDENADM1N/ArcMD-Plugin/main/style/Blackout.json) | 配色主题（橙，原 Blackout） | 仓库 `style/Blackout.json`，未作为 release 附件 |
+| [BlackoutGamer.json](https://raw.githubusercontent.com/H1DDENADM1N/ArcMD-Plugin/main/style/BlackoutGamer.json) | 配色主题（紫，原 blackout-gamer） | 仓库 `style/BlackoutGamer.json`，未作为 release 附件 |
+| [ChernobylBlue.json](https://raw.githubusercontent.com/H1DDENADM1N/ArcMD-Plugin/main/style/ChernobylBlue.json) | 配色主题（蓝，原 chernobyl-blue） | 仓库 `style/ChernobylBlue.json`，未作为 release 附件 |
 
 > `dist/*.zip` 是按当前源码在本地重新构建的产物，**可能与 release 附件不是逐字节相同**（manifest 行尾、Go 工具链补丁版本都会改变哈希）。请以 Release 页面公布的 SHA-256 为准；`plugin.wasm` 已包含在 zip 中，不用单独下载。
 >
@@ -120,14 +124,23 @@ English: [README_en.md](README_en.md)
 - **配置项（5 项）**：`maxChars`（每行上限，默认 80）、`countBy`（`displayWidth` / `codePoints`）、`breakMode`（`hard` / `backslash` / `soft`）、`skipStructural`（是否跳过结构行，默认开）、`dictionary`（词表文档路径）。按码点计数时建议把上限降到 50–60。
 - 验收夹具在 `testdata/forcewrap/`，逐字节固定输出见 `plugins/forcewrap/golden_test.go`。
 
-## 配色主题：Chernobyl
+## 配色主题
 
-`style/Chernobyl.json` 是 ArcMD 的样式配置文件，亮色与暗色两套配色都在同一个文件里。
+`style\` 目录下提供四份 ArcMD 样式配置文件，均移植自 Typora 的 obscurefreeman 系列主题。每份文件里亮色与暗色两套配色都在同一个文件中。
+
+| 文件 | 暗色主色 | 来源主题 |
+| --- | --- | --- |
+| `Chernobyl.json` | 墨绿 `#91FFC8` | `chernobyl.css` |
+| `Blackout.json` | 橙 `#FF9100` | `blackout.css` |
+| `BlackoutGamer.json` | 紫 `#A391FF` | `blackout-gamer.css` |
+| `ChernobylBlue.json` | 蓝 `#4A89DC` | `chernobyl-blue.css` |
+
+四份主题的亮色配色相同（ArcMD 默认亮色），区别在于暗色配色；加粗与标题字重、表格对齐等全局项也一致。
 
 ### 用法
 
 1. 打开 **设置 → 外观 → 工具栏与样式 →「打开样式配置文件」**；也可以在命令栏 `⌘K` 搜同名命令。
-2. 把 `style\Chernobyl.json` 内容替换进去。
+2. 把所选主题文件（如 `style\Blackout.json`）内容替换进去。
 3. 点击<strong>「重新载入样式配置」。</strong>
 
 ### 改色
