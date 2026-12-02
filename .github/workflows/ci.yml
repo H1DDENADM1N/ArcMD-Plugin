@@ -11,8 +11,8 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     env:
-      # Some dependencies declare go 1.25.0; let the Go 1.24 toolchain
-      # auto-select a compatible newer toolchain when building them.
+      # go.mod keeps the language floor at 1.24 but pins toolchain go1.25.0
+      # because gospell v0.9.2 requires Go >= 1.25.
       GOTOOLCHAIN: auto
     steps:
       - uses: actions/checkout@v4
