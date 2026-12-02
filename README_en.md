@@ -32,7 +32,7 @@ A personal collection of [ArcMD](https://github.com/Ciao1019/ArcMD) plugins. Cur
 | [拼写检查词表.md](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/download/dev.arcmd.spellcheck-v0.1.1/spellcheck-wordlist.md) | Optional starter word list. Downloads as `spellcheck-wordlist.md` (GitHub rejects non-ASCII asset names); rename it to `拼写检查词表.md` when you copy it into the space root | [dev.arcmd.spellcheck-v0.1.1](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/tag/dev.arcmd.spellcheck-v0.1.1) |
 | [dev.arcmd.force-wrap-0.1.0.zip](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/download/dev.arcmd.force-wrap-v0.1.0/dev.arcmd.force-wrap-0.1.0.zip) | Word-boundary forced line wrapping | [dev.arcmd.force-wrap-v0.1.0](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/tag/dev.arcmd.force-wrap-v0.1.0) |
 | [强制换行词表.md](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/download/dev.arcmd.force-wrap-v0.1.0/force-wrap-wordlist.md) | Optional starter word list. Downloads as `force-wrap-wordlist.md` (GitHub rejects non-ASCII asset names); rename it to `强制换行词表.md` when you copy it into the space root | [dev.arcmd.force-wrap-v0.1.0](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/tag/dev.arcmd.force-wrap-v0.1.0) |
-| [dev.arcmd.blind-watermark-0.1.0.zip](dist/dev.arcmd.blind-watermark-0.1.0.zip) | Zero-width text watermark (locally built, no release yet) | Local `dist/`; see the local build SHA-256 below |
+| [dev.arcmd.blind-watermark-0.1.0.zip](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/download/dev.arcmd.blind-watermark-v0.1.0/dev.arcmd.blind-watermark-0.1.0.zip) | Zero-width text watermark (add / parse / update / remove) | [dev.arcmd.blind-watermark-v0.1.0](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/tag/dev.arcmd.blind-watermark-v0.1.0) |
 | [Chernobyl.json](https://raw.githubusercontent.com/H1DDENADM1N/ArcMD-Plugin/main/style/Chernobyl.json) | Color theme (dark green, from Chernobyl) | Repo file `style/Chernobyl.json`; not attached to a release |
 | [Blackout.json](https://raw.githubusercontent.com/H1DDENADM1N/ArcMD-Plugin/main/style/Blackout.json) | Color theme (orange, from blackout) | Repo file `style/Blackout.json`; not attached to a release |
 | [BlackoutGamer.json](https://raw.githubusercontent.com/H1DDENADM1N/ArcMD-Plugin/main/style/BlackoutGamer.json) | Color theme (purple, from blackout-gamer) | Repo file `style/BlackoutGamer.json`; not attached to a release |
@@ -48,8 +48,8 @@ A personal collection of [ArcMD](https://github.com/Ciao1019/ArcMD) plugins. Cur
 > | `dev.arcmd.md-padding-0.1.1.zip` | `a433a9e42410757e516d03743c83467bc5ffd31371f781c34fd034e735b8970e` |
 > | `dev.arcmd.spellcheck-0.1.1.zip` | `ba5dbc5ec6f8befeed6037df662e5c4984aa3678a7e4fcf7fc0793eafff99c4f` |
 > | `dev.arcmd.force-wrap-0.1.0.zip` | `f8c84a8f7312678e79b06b639a328018e7840eea6bf63ff160d52fb8355c1121` |
+> | `dev.arcmd.blind-watermark-0.1.0.zip` | `f851582781e8c1353ecb5400d1ca6969051f385f62c501bc14900f29be27a310` |
 >
-> The locally built `dev.arcmd.blind-watermark-0.1.0.zip` (1,361,245 B) has SHA-256 `f851582781e8c1353ecb5400d1ca6969051f385f62c501bc14900f29be27a310`. There is no release yet; rebuilding changes the digest.
 
 ## Installation
 

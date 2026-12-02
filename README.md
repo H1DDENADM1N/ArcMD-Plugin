@@ -32,7 +32,7 @@ English: [README_en.md](README_en.md)
 | [拼写检查词表.md](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/download/dev.arcmd.spellcheck-v0.1.1/spellcheck-wordlist.md) | 可选词表模板。下载名是 `spellcheck-wordlist.md`（GitHub 不允许中文附件名），拷进空间根后改回 `拼写检查词表.md` | [dev.arcmd.spellcheck-v0.1.1](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/tag/dev.arcmd.spellcheck-v0.1.1) |
 | [dev.arcmd.force-wrap-0.1.0.zip](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/download/dev.arcmd.force-wrap-v0.1.0/dev.arcmd.force-wrap-0.1.0.zip) | 按词级强制换行 | [dev.arcmd.force-wrap-v0.1.0](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/tag/dev.arcmd.force-wrap-v0.1.0) |
 | [强制换行词表.md](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/download/dev.arcmd.force-wrap-v0.1.0/force-wrap-wordlist.md) | 可选外置词表模板。下载名是 `force-wrap-wordlist.md`（GitHub 不允许中文附件名），拷进空间根后改回 `强制换行词表.md` | [dev.arcmd.force-wrap-v0.1.0](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/tag/dev.arcmd.force-wrap-v0.1.0) |
-| [dev.arcmd.blind-watermark-0.1.0.zip](dist/dev.arcmd.blind-watermark-0.1.0.zip) | 文字盲水印（本地构建，尚无 release） | 本地 `dist/`，见下方本地构建 SHA-256 |
+| [dev.arcmd.blind-watermark-0.1.0.zip](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/download/dev.arcmd.blind-watermark-v0.1.0/dev.arcmd.blind-watermark-0.1.0.zip) | 文字盲水印（添加 / 解析 / 修改 / 删除） | [dev.arcmd.blind-watermark-v0.1.0](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/tag/dev.arcmd.blind-watermark-v0.1.0) |
 | [Chernobyl.json](https://raw.githubusercontent.com/H1DDENADM1N/ArcMD-Plugin/main/style/Chernobyl.json) | 配色主题（墨绿，原 Chernobyl） | 仓库 `style/Chernobyl.json`，未作为 release 附件 |
 | [Blackout.json](https://raw.githubusercontent.com/H1DDENADM1N/ArcMD-Plugin/main/style/Blackout.json) | 配色主题（橙，原 Blackout） | 仓库 `style/Blackout.json`，未作为 release 附件 |
 | [BlackoutGamer.json](https://raw.githubusercontent.com/H1DDENADM1N/ArcMD-Plugin/main/style/BlackoutGamer.json) | 配色主题（紫，原 blackout-gamer） | 仓库 `style/BlackoutGamer.json`，未作为 release 附件 |
@@ -48,8 +48,8 @@ English: [README_en.md](README_en.md)
 > | `dev.arcmd.md-padding-0.1.1.zip` | `a433a9e42410757e516d03743c83467bc5ffd31371f781c34fd034e735b8970e` |
 > | `dev.arcmd.spellcheck-0.1.1.zip` | `ba5dbc5ec6f8befeed6037df662e5c4984aa3678a7e4fcf7fc0793eafff99c4f` |
 > | `dev.arcmd.force-wrap-0.1.0.zip` | `f8c84a8f7312678e79b06b639a328018e7840eea6bf63ff160d52fb8355c1121` |
+> | `dev.arcmd.blind-watermark-0.1.0.zip` | `f851582781e8c1353ecb5400d1ca6969051f385f62c501bc14900f29be27a310` |
 >
-> 本地构建的 `dev.arcmd.blind-watermark-0.1.0.zip`（1,361,245 B）SHA-256：`f851582781e8c1353ecb5400d1ca6969051f385f62c501bc14900f29be27a310`。插件尚未发 release；重新构建后哈希会变。
 
 ## 安装
 
