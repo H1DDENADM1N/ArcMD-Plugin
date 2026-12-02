@@ -63,6 +63,8 @@ type Host struct {
 	SpaceID string
 	// State backs state.get/set.
 	State map[string][]byte
+	// Secrets backs secrets.get, keyed by the setting id the plugin asks for.
+	Secrets map[string]string
 }
 
 // Write records a successful space.write_file.
@@ -312,6 +314,12 @@ func (i *invocation) dispatch(req hostRequest, body []byte) (hostReply, []byte) 
 	switch req.Op {
 	case "config.get":
 		return hostReply{OK: true, Config: i.config()}, nil
+
+	case "secrets.get":
+		if !i.hasPerm("secrets") {
+			return fail("permission_denied", `missing "secrets" permission`)
+		}
+		return hostReply{OK: true, Value: i.host.Secrets[req.Key]}, nil
 
 	case "state.get":
 		if v, ok := i.host.State[req.Key]; ok {

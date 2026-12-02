@@ -1,0 +1,33 @@
+{
+  "generator": "text_blind_watermark 0.4.2 + crypt_tool 0.1.3 (Python reference)",
+  "clean": "sample.md",
+  "sets": [
+    {
+      "file": "sample.watermarked.md",
+      "password": "p@ssw0rd",
+      "plain": "版权所有·ArcMD",
+      "visibleRunes": 282,
+      "watermarkBits": 152,
+      "runStart": 282,
+      "runEnd": 434
+    },
+    {
+      "file": "legacy-empty-password.md",
+      "password": "",
+      "plain": "旧版水印",
+      "visibleRunes": 282,
+      "watermarkBits": 96,
+      "runStart": 282,
+      "runEnd": 378
+    },
+    {
+      "file": "foreign-password.md",
+      "password": "other",
+      "plain": "他人的水印",
+      "visibleRunes": 282,
+      "watermarkBits": 120,
+      "runStart": 282,
+      "runEnd": 402
+    }
+  ]
+}

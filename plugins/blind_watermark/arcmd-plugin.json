@@ -1,0 +1,102 @@
+{
+  "id": "dev.arcmd.blind-watermark",
+  "name": "文字盲水印",
+  "version": "0.1.0",
+  "description": "用不可见字符在 Markdown 文档中嵌入、解析、修改和删除文字水印。整文件写回，要求文档已保存。",
+  "author": "H1DDENADM1N",
+  "license": "MIT",
+  "engine": "0.2.6",
+  "homepage": "https://github.com/H1DDENADM1N/ArcMD-Plugin",
+  "icon": "eye-off",
+  "tags": ["markdown", "security", "watermark"],
+  "runtime": "wasm",
+  "main": "plugin.wasm",
+  "permissions": ["document:read", "space:read", "space:write", "secrets"],
+  "contributes": {
+    "commands": [
+      {
+        "id": "add",
+        "title": "添加盲水印",
+        "when": "document",
+        "primary": true,
+        "inSettings": true
+      },
+      {
+        "id": "parse",
+        "title": "解析盲水印",
+        "when": "document",
+        "inSettings": true
+      },
+      {
+        "id": "update",
+        "title": "修改水印",
+        "when": "document",
+        "inSettings": true
+      },
+      {
+        "id": "delete",
+        "title": "删除盲水印",
+        "when": "document"
+      }
+    ],
+    "settings": [
+      {
+        "id": "watermark",
+        "title": "水印明文",
+        "description": "添加和修改时写入的文字；开启校验后，解析结果必须与它一致。",
+        "type": "string",
+        "group": "水印内容",
+        "default": ""
+      },
+      {
+        "id": "password",
+        "title": "水印密码",
+        "description": "保存在本机凭据目录。添加和修改必填；解析和删除可留空（兼容空密码水印）。",
+        "type": "secret",
+        "group": "密码"
+      },
+      {
+        "id": "oldPassword",
+        "title": "旧密码（换密码时填）",
+        "description": "修改水印时用于解出旧水印；留空则使用当前水印密码。",
+        "type": "secret",
+        "group": "密码"
+      },
+      {
+        "id": "parsePassword",
+        "title": "解析密码（先输入）",
+        "description": "解析别人的水印时，在这里输入对方用的密码，然后点下方「解析盲水印」按钮；不会覆盖上方水印密码。留空则回退到水印密码，兼容空密码水印。",
+        "type": "secret",
+        "group": "密码"
+      },
+      {
+        "id": "position",
+        "title": "插入位置",
+        "description": "随机位置不会落在文档开头，避免与 UTF-8 BOM 混淆。",
+        "type": "select",
+        "group": "水印内容",
+        "default": "end",
+        "options": [
+          { "value": "end", "label": "文末" },
+          { "value": "random", "label": "随机位置" }
+        ]
+      },
+      {
+        "id": "verifyPlain",
+        "title": "解析时校验明文",
+        "description": "只有解出的明文与上方「水印明文」一致才报告成功；默认关闭。",
+        "type": "bool",
+        "group": "选项",
+        "default": false
+      },
+      {
+        "id": "force",
+        "title": "强制操作",
+        "description": "修改时找不到旧水印也强行覆盖；删除时清理全文零宽字符（可能误删其他用途的字符，并保留开头 BOM）。",
+        "type": "bool",
+        "group": "选项",
+        "default": false
+      }
+    ]
+  }
+}

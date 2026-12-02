@@ -2,12 +2,12 @@
 
 English: [README_en.md](README_en.md)
 
-个人自用的 [ArcMD](https://github.com/Ciao1019/ArcMD) 插件合集。目前四个插件：md 语法检查与修复；中英混排补空格；拼写检查（术语 / 重字 / 重词 / 全角 / 英文拼写，只报不改）；强制换行（按词级把超长正文行断行，中文走词典分词）。另外提供四份配色主题：`style\` 下的 `Chernobyl.json`、`Blackout.json`、`BlackoutGamer.json`、`ChernobylBlue.json`
+个人自用的 [ArcMD](https://github.com/Ciao1019/ArcMD) 插件合集。目前五个插件：md 语法检查与修复；中英混排补空格；拼写检查（术语 / 重字 / 重词 / 全角 / 英文拼写，只报不改）；强制换行（按词级把超长正文行断行，中文走词典分词）；文字盲水印（用不可见字符添加、解析、修改、删除水印）。另外提供四份配色主题：`style\` 下的 `Chernobyl.json`、`Blackout.json`、`BlackoutGamer.json`、`ChernobylBlue.json`
 
-| 插件截图 | | | |
-| --- | --- | --- | --- |
-| markdownlint | md-padding | spellcheck | force-wrap |
-| ![markdownlint](docs/assets/readme/markdownlint.png) | ![md-padding](docs/assets/readme/md-padding.png) | ![spellcheck](docs/assets/readme/spellcheck.png) |![force-wrap](docs/assets/readme/force-wrap.png) |
+| 插件截图 | | | | |
+| --- | --- | --- | --- | --- |
+| markdownlint | md-padding | spellcheck | force-wrap | blind-watermark |
+| ![markdownlint](docs/assets/readme/markdownlint.png) | ![md-padding](docs/assets/readme/md-padding.png) | ![spellcheck](docs/assets/readme/spellcheck.png) | ![force-wrap](docs/assets/readme/force-wrap.png) | ![blind-watermark](docs/assets/readme/blind-watermark.png) |
 
 | 主题截图 | | | |
 | --- | --- | --- | --- |
@@ -20,6 +20,7 @@ English: [README_en.md](README_en.md)
 | `md-padding` 0.1.1 | 中文与英文/数字之间补空格，整文件写回 | `document:read`、`space:read`、`space:write` |
 | `spellcheck` 0.1.1 | 术语 / 重字 / 重词 / 全角 / 英文拼写，只报不改，输出可复制的补丁块 | `document:read`、`space:read` |
 | `force-wrap` 0.1.0 | 按词级把超过设定宽度的正文行强制换行，中文词典分词，整文件写回 | `document:read`、`space:read`、`space:write` |
+| `blind-watermark` 0.1.0 | 用不可见字符添加 / 解析 / 修改 / 删除文字水印，整文件写回 | `document:read`、`space:read`、`space:write`、`secrets` |
 
 ## 下载
 
@@ -31,6 +32,7 @@ English: [README_en.md](README_en.md)
 | [拼写检查词表.md](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/download/dev.arcmd.spellcheck-v0.1.1/spellcheck-wordlist.md) | 可选词表模板。下载名是 `spellcheck-wordlist.md`（GitHub 不允许中文附件名），拷进空间根后改回 `拼写检查词表.md` | [dev.arcmd.spellcheck-v0.1.1](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/tag/dev.arcmd.spellcheck-v0.1.1) |
 | [dev.arcmd.force-wrap-0.1.0.zip](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/download/dev.arcmd.force-wrap-v0.1.0/dev.arcmd.force-wrap-0.1.0.zip) | 按词级强制换行 | [dev.arcmd.force-wrap-v0.1.0](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/tag/dev.arcmd.force-wrap-v0.1.0) |
 | [强制换行词表.md](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/download/dev.arcmd.force-wrap-v0.1.0/force-wrap-wordlist.md) | 可选外置词表模板。下载名是 `force-wrap-wordlist.md`（GitHub 不允许中文附件名），拷进空间根后改回 `强制换行词表.md` | [dev.arcmd.force-wrap-v0.1.0](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/tag/dev.arcmd.force-wrap-v0.1.0) |
+| [dev.arcmd.blind-watermark-0.1.0.zip](dist/dev.arcmd.blind-watermark-0.1.0.zip) | 文字盲水印（本地构建，尚无 release） | 本地 `dist/`，见下方本地构建 SHA-256 |
 | [Chernobyl.json](https://raw.githubusercontent.com/H1DDENADM1N/ArcMD-Plugin/main/style/Chernobyl.json) | 配色主题（墨绿，原 Chernobyl） | 仓库 `style/Chernobyl.json`，未作为 release 附件 |
 | [Blackout.json](https://raw.githubusercontent.com/H1DDENADM1N/ArcMD-Plugin/main/style/Blackout.json) | 配色主题（橙，原 Blackout） | 仓库 `style/Blackout.json`，未作为 release 附件 |
 | [BlackoutGamer.json](https://raw.githubusercontent.com/H1DDENADM1N/ArcMD-Plugin/main/style/BlackoutGamer.json) | 配色主题（紫，原 blackout-gamer） | 仓库 `style/BlackoutGamer.json`，未作为 release 附件 |
@@ -46,6 +48,8 @@ English: [README_en.md](README_en.md)
 > | `dev.arcmd.md-padding-0.1.1.zip` | `a433a9e42410757e516d03743c83467bc5ffd31371f781c34fd034e735b8970e` |
 > | `dev.arcmd.spellcheck-0.1.1.zip` | `ba5dbc5ec6f8befeed6037df662e5c4984aa3678a7e4fcf7fc0793eafff99c4f` |
 > | `dev.arcmd.force-wrap-0.1.0.zip` | `f8c84a8f7312678e79b06b639a328018e7840eea6bf63ff160d52fb8355c1121` |
+>
+> 本地构建的 `dev.arcmd.blind-watermark-0.1.0.zip`（1,361,245 B）SHA-256：`f851582781e8c1353ecb5400d1ca6969051f385f62c501bc14900f29be27a310`。插件尚未发 release；重新构建后哈希会变。
 
 ## 安装
 
@@ -53,8 +57,8 @@ English: [README_en.md](README_en.md)
 
 1. `⌘⇧L` 打开「资料库」，左侧选「插件」
 2. 点右上角 **＋**（提示"从本地安装插件 (.zip)"），选下载表格里的 zip
-3. 确认权限弹窗（markdownlint / md-padding / force-wrap 要「读文档 + 读写空间文件」，spellcheck 只要「读文档 + 读空间文件」）
-4. 装好后在命令栏 `⌘K` 搜「检查 Markdown 规范」「检查并修复 Markdown」「中英文排版」「拼写检查」「强制换行」「强制换行预览」
+3. 确认权限弹窗（markdownlint / md-padding / force-wrap 要「读文档 + 读写空间文件」，spellcheck 只要「读文档 + 读空间文件」，blind-watermark 还要「本机凭据」用于保存密码）
+4. 装好后在命令栏 `⌘K` 搜「检查 Markdown 规范」「检查并修复 Markdown」「中英文排版」「拼写检查」「强制换行」「强制换行预览」「添加盲水印」「解析盲水印」「修改水印」「删除盲水印」
 
 ## 插件说明
 
@@ -124,6 +128,25 @@ English: [README_en.md](README_en.md)
 - **配置项（5 项）**：`maxChars`（每行上限，默认 80）、`countBy`（`displayWidth` / `codePoints`）、`breakMode`（`hard` / `backslash` / `soft`）、`skipStructural`（是否跳过结构行，默认开）、`dictionary`（词表文档路径）。按码点计数时建议把上限降到 50–60。
 - 验收夹具在 `testdata/forcewrap/`，逐字节固定输出见 `plugins/forcewrap/golden_test.go`。
 
+### blind-watermark：文字盲水印
+
+四条命令：
+
+| 命令 | 行为 | 是否写文件 |
+| --- | --- | --- |
+| 添加盲水印 | 把设置中的明文按密码编码成 U+2060/U+FEFF 零宽串，插到文末或随机位置，整文件写回 | 是（dirty 时拒绝） |
+| 解析盲水印 | 扫描连续零宽串并解码，表格展示起始位置 / bit 数 / 明文；可在插件设置里先输入「解析密码」再点按钮执行 | 否 |
+| 修改水印 | 用旧密码解出旧水印，删除后用新明文和新密码重嵌；填「旧密码」即可同时换密码 | 是（解不出旧水印时默认终止） |
+| 删除盲水印 | 默认只删当前密码能解出的水印段；「强制操作」则清理全文零宽字符并保留开头 BOM | 是（未找到时不写） |
+
+- **与 Python 版互通**：算法照搬 `text_blind_watermark` 0.4.2 + `crypt_tool` 0.1.3（口令种子 LCG → 逐字节 XOR → MSB-first bit → U+2060/U+FEFF）；Go 单测用 Python 生成的固定向量逐字符比对。明文按 UTF-8 字节编码，一个字节 = 8 个不可见字符（汉字通常 3 字节）。开头 U+FEFF 会按 BOM 兼容处理。
+- **密码规则**：添加和修改**必须填非空密码**；解析和删除**允许空密码**，以兼容历史空密码水印。密码是 `secret` 设置，存在本机凭据目录、不随设置文件明文落盘；「旧密码」留空时默认等于当前密码。解析别人的水印时，先在插件设置里输入「解析密码」再点「解析盲水印」按钮（按钮会先保存刚输入的密码）：它只用于本次解析，不会覆盖「水印密码」；留空则回退到水印密码。修改时解不出旧水印会直接报错，勾选「强制操作」才强行覆盖。
+- **可靠性边界**：算法只有混淆、没有完整性校验，解出内容不代表来源可信。解析会拒绝非法 UTF-8 / 控制字符，但错误密码仍可能碰巧解出可打印文本；可开启「解析时校验明文」要求结果与设置中的明文完全一致。响应和日志里不会出现密码或明文（解析结果除外）。
+- **写回策略**：读磁盘原文（不是归一化的文档文本），`space.write_file` 带 SHA-256 / ModTime 守卫；dirty 拒绝、冲突放弃。水印不可见但真实进入文档字节，复制 / 导出会带上；写回会跳光标、断撤销链，请先保存再执行。
+- **配置项（7 项）**：`watermark`（水印明文）、`password`（密码，secret）、`oldPassword`（旧密码，secret）、`parsePassword`（解析密码，secret）、`position`（`end` / `random`，默认文末）、`verifyPlain`（解析时校验明文）、`force`（强制覆盖 / 清理）。「添加盲水印」「解析盲水印」「修改水印」在插件设置面板里有按钮，填完设置直接点即可；「删除盲水印」从命令栏调用。
+- 命令行试跑：`go run ./tools/run -plugin plugins/blind_watermark -command add -doc <file> -config '{"watermark":"版权所有"}' -secrets '{"password":"p@ssw0rd"}' -args '{"dryRun":true}'`（`dryRun` 不写文件）；解析别人的水印用 `-secrets '{"parsePassword":"对方的密码"}'`。
+- 验收夹具在 `testdata/blind_watermark/`：干净样例、Python 参考实现产出的带水印文件、空密码 / 异密码样例、固定向量与元数据；逐字节对齐见 `plugins/blind_watermark/golden_test.go`。
+
 ## 配色主题
 
 `style\` 目录下提供四份 ArcMD 样式配置文件，均移植自 Typora 的 obscurefreeman 系列主题。每份文件里亮色与暗色两套配色都在同一个文件中。
@@ -157,12 +180,13 @@ English: [README_en.md](README_en.md)
 ## 构建
 
 ```bash
-bash tools/build.sh                 # 构建四个插件为 wasip1 wasm
+bash tools/build.sh                 # 构建五个插件为 wasip1 wasm
 go test ./...                       # 单测 + 真实 wasm 端到端 + 与真 markdownlint 对拍
 go run ./tools/pack                 # 打成可安装的 zip，输出到 dist/
 go run ./tools/run -plugin plugins/markdownlint -command lint -doc README.md    # 命令行跑一次，看 Response
 go run ./tools/run -plugin plugins/spellcheck -command check-selection -doc testdata/spellcheck/issues.md -sel 8:37   # 带选区（UTF-16 码元）
 go run ./tools/run -plugin plugins/forcewrap -command preview -doc testdata/forcewrap/sample.md   # 强制换行预览，不写文件
+go run ./tools/run -plugin plugins/blind_watermark -command parse -doc README.md -secrets '{"password":"p@ssw0rd"}'   # 解析盲水印
 go run ./tools/dictcheck -defaults  # 校验词表（-doc / -dir / -defaults）
 go run ./tools/jiebadict -in <jieba>/dict.txt -out plugins/forcewrap/dict/dict.bin   # 重新生成预编译词典（可选）
 ```
@@ -190,9 +214,11 @@ plugins/        插件（每个含 arcmd-plugin.json + main.go + plugin.wasm）
     dict/       预编译 jieba 二进制索引 + unigram DAG 分词，data.go embed dict.bin
     words/      解析空间词表的 ```force-wrap 块（[words] 段）
     config/     内嵌索引 ⊕ 空间词表 → dict.Dict
+  blind_watermark/ 零宽字符盲水印：添加 / 解析 / 修改 / 删除，整文件写回
+    wm/         LCG+XOR 位流、U+2060/U+FEFF 编解码、BOM 与多段处理
 tools/
   harness/      宿主 harness：wazero 跑真 wasm，实现 arcmd.call / read_result
-  run/          命令行跑一次插件，看 Response（支持 -sel 选区）
+  run/          命令行跑一次插件，看 Response（支持 -sel 选区、-config 设置、-secrets 密码）
   dictcheck/    校验词表文档，报出全部 file:line 错误
   jiebadict/    构建期把 jieba dict.txt 预编译成二进制索引（运行时零解析）
   pack/         打 zip（清单必须在根目录、条目校验、固定时间戳保证可复现）
@@ -200,7 +226,7 @@ tools/
   build.sh      GOOS=wasip1 GOARCH=wasm 批量构建
 templates/      起始词表文档（拷进空间即用）
 dist/           可安装的 zip
-testdata/       验收样例（lint 埋点版 / 干净版 / 排版前后 / 强制换行 golden）+ 真 markdownlint 的基线输出
+testdata/       验收样例（lint 埋点版 / 干净版 / 排版前后 / 强制换行与盲水印 golden）+ 真 markdownlint 的基线输出
 ```
 
 ## 约束

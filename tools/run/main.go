@@ -23,6 +23,8 @@ func main() {
 	docPath := flag.String("doc", "", "file to pass as the open document")
 	spaceDir := flag.String("space", "", "directory to load into the space")
 	argsJSON := flag.String("args", "", "arguments as JSON, as {\"dryRun\":true}")
+	configJSON := flag.String("config", "", "plugin settings as JSON, as {\"watermark\":\"版权所有\"}")
+	secretsJSON := flag.String("secrets", "", "secrets as JSON, as {\"password\":\"p@ssw0rd\"}")
 	sel := flag.String("sel", "", "selection as start:end in UTF-16 units, as in ArcMD")
 	raw := flag.Bool("raw", false, "print the raw response JSON only")
 	flag.Parse()
@@ -41,6 +43,12 @@ func main() {
 	check(err)
 
 	host := &harness.Host{Space: harness.NewSpace(), SpaceID: "main"}
+	if *configJSON != "" {
+		check(json.Unmarshal([]byte(*configJSON), &host.Config))
+	}
+	if *secretsJSON != "" {
+		check(json.Unmarshal([]byte(*secretsJSON), &host.Secrets))
+	}
 	if *spaceDir != "" {
 		check(loadSpace(host, *spaceDir))
 	}

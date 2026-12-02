@@ -2,12 +2,12 @@
 
 中文: [README.md](README.md)
 
-A personal collection of [ArcMD](https://github.com/Ciao1019/ArcMD) plugins. Currently four plugins: a Markdown linter/fixer, a CJK–Latin spacing helper, a spell checker (terms / repeated characters / repeated words / full-width letters / English spelling, report-only), and a forced line wrapper (breaks over-long body lines at word boundaries, with dictionary-based Chinese segmentation). Four color themes are also included in `style/`: `Chernobyl.json`, `Blackout.json`, `BlackoutGamer.json`, and `ChernobylBlue.json`.
+A personal collection of [ArcMD](https://github.com/Ciao1019/ArcMD) plugins. Currently five plugins: a Markdown linter/fixer, a CJK–Latin spacing helper, a spell checker (terms / repeated characters / repeated words / full-width letters / English spelling, report-only), a forced line wrapper (breaks over-long body lines at word boundaries, with dictionary-based Chinese segmentation), and a zero-width text watermark tool (add / parse / update / remove invisible watermarks). Four color themes are also included in `style/`: `Chernobyl.json`, `Blackout.json`, `BlackoutGamer.json`, and `ChernobylBlue.json`.
 
-| Plugin screenshots | | | |
-| --- | --- | --- | --- |
-| markdownlint | md-padding | spellcheck | force-wrap |
-| ![markdownlint](docs/assets/readme/markdownlint.png) | ![md-padding](docs/assets/readme/md-padding.png) | ![spellcheck](docs/assets/readme/spellcheck.png) | ![force-wrap](docs/assets/readme/force-wrap.png) |
+| Plugin screenshots | | | | |
+| --- | --- | --- | --- | --- |
+| markdownlint | md-padding | spellcheck | force-wrap | blind-watermark |
+| ![markdownlint](docs/assets/readme/markdownlint.png) | ![md-padding](docs/assets/readme/md-padding.png) | ![spellcheck](docs/assets/readme/spellcheck.png) | ![force-wrap](docs/assets/readme/force-wrap.png) | ![blind-watermark](docs/assets/readme/blind-watermark.png) |
 
 | Theme screenshots | | | |
 | --- | --- | --- | --- |
@@ -20,6 +20,7 @@ A personal collection of [ArcMD](https://github.com/Ciao1019/ArcMD) plugins. Cur
 | `md-padding` 0.1.1 | Adds spaces between CJK and Latin text/digits, rewriting the whole file | `document:read`, `space:read`, `space:write` |
 | `spellcheck` 0.1.1 | Terms, repeated chars/words, full-width letters, English spelling — report-only, with a copyable patch block | `document:read`, `space:read` |
 | `force-wrap` 0.1.0 | Hard-wraps body lines that exceed a set width at word boundaries, dictionary-based Chinese segmentation, rewrites the whole file | `document:read`, `space:read`, `space:write` |
+| `blind-watermark` 0.1.0 | Adds / parses / updates / removes an invisible text watermark, rewriting the whole file | `document:read`, `space:read`, `space:write`, `secrets` |
 
 ## Download
 
@@ -31,6 +32,7 @@ A personal collection of [ArcMD](https://github.com/Ciao1019/ArcMD) plugins. Cur
 | [拼写检查词表.md](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/download/dev.arcmd.spellcheck-v0.1.1/spellcheck-wordlist.md) | Optional starter word list. Downloads as `spellcheck-wordlist.md` (GitHub rejects non-ASCII asset names); rename it to `拼写检查词表.md` when you copy it into the space root | [dev.arcmd.spellcheck-v0.1.1](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/tag/dev.arcmd.spellcheck-v0.1.1) |
 | [dev.arcmd.force-wrap-0.1.0.zip](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/download/dev.arcmd.force-wrap-v0.1.0/dev.arcmd.force-wrap-0.1.0.zip) | Word-boundary forced line wrapping | [dev.arcmd.force-wrap-v0.1.0](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/tag/dev.arcmd.force-wrap-v0.1.0) |
 | [强制换行词表.md](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/download/dev.arcmd.force-wrap-v0.1.0/force-wrap-wordlist.md) | Optional starter word list. Downloads as `force-wrap-wordlist.md` (GitHub rejects non-ASCII asset names); rename it to `强制换行词表.md` when you copy it into the space root | [dev.arcmd.force-wrap-v0.1.0](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/tag/dev.arcmd.force-wrap-v0.1.0) |
+| [dev.arcmd.blind-watermark-0.1.0.zip](dist/dev.arcmd.blind-watermark-0.1.0.zip) | Zero-width text watermark (locally built, no release yet) | Local `dist/`; see the local build SHA-256 below |
 | [Chernobyl.json](https://raw.githubusercontent.com/H1DDENADM1N/ArcMD-Plugin/main/style/Chernobyl.json) | Color theme (dark green, from Chernobyl) | Repo file `style/Chernobyl.json`; not attached to a release |
 | [Blackout.json](https://raw.githubusercontent.com/H1DDENADM1N/ArcMD-Plugin/main/style/Blackout.json) | Color theme (orange, from blackout) | Repo file `style/Blackout.json`; not attached to a release |
 | [BlackoutGamer.json](https://raw.githubusercontent.com/H1DDENADM1N/ArcMD-Plugin/main/style/BlackoutGamer.json) | Color theme (purple, from blackout-gamer) | Repo file `style/BlackoutGamer.json`; not attached to a release |
@@ -46,6 +48,8 @@ A personal collection of [ArcMD](https://github.com/Ciao1019/ArcMD) plugins. Cur
 > | `dev.arcmd.md-padding-0.1.1.zip` | `a433a9e42410757e516d03743c83467bc5ffd31371f781c34fd034e735b8970e` |
 > | `dev.arcmd.spellcheck-0.1.1.zip` | `ba5dbc5ec6f8befeed6037df662e5c4984aa3678a7e4fcf7fc0793eafff99c4f` |
 > | `dev.arcmd.force-wrap-0.1.0.zip` | `f8c84a8f7312678e79b06b639a328018e7840eea6bf63ff160d52fb8355c1121` |
+>
+> The locally built `dev.arcmd.blind-watermark-0.1.0.zip` (1,361,245 B) has SHA-256 `f851582781e8c1353ecb5400d1ca6969051f385f62c501bc14900f29be27a310`. There is no release yet; rebuilding changes the digest.
 
 ## Installation
 
@@ -55,9 +59,10 @@ Ready-made packages are also in `dist/`:
 2. Click the **+** button in the upper-right corner (tooltip: "Install plugin from local .zip") and pick one of the
    zips from the download table.
 3. Confirm the permission dialog (markdownlint, md-padding and force-wrap need "read document + read/write space files";
-   spellcheck only needs "read document + read space files").
+   spellcheck only needs "read document + read space files"; blind-watermark also needs access to local credentials
+   for its password).
 4. After installation, search the command palette (`⌘K`) for 检查 Markdown 规范, 检查并修复 Markdown, 中英文排版,
-   拼写检查, 强制换行, or 强制换行预览.
+   拼写检查, 强制换行, 强制换行预览, 添加盲水印, 解析盲水印, 修改水印, or 删除盲水印.
 
 ## Plugin details
 
@@ -143,6 +148,25 @@ Two commands:
 - **Configuration (5 items)**: `maxChars` (line limit, default 80), `countBy` (`displayWidth` / `codePoints`), `breakMode` (`hard` / `backslash` / `soft`), `skipStructural` (skip structural lines, on by default), `dictionary` (word-list document path). With code-point counting, consider lowering the limit to 50–60.
 - Acceptance fixtures live in `testdata/forcewrap/`; the byte-exact expected output is pinned in `plugins/forcewrap/golden_test.go`.
 
+### blind-watermark: zero-width text watermark
+
+Four commands:
+
+| Command | Behavior | Writes to file? |
+| --- | --- | --- |
+| 添加盲水印 (Add) | Encodes the configured plaintext under the password as U+2060/U+FEFF and inserts it at the end or a random position | Yes (refuses when dirty) |
+| 解析盲水印 (Parse) | Scans continuous zero-width runs and reports position / bit count / plaintext; enter a "parse password" in the settings panel first, then click the button | No |
+| 修改水印 (Update) | Decodes the old watermark, then re-embeds new plaintext with the new password; set "old password" to change the password too | Yes (stops if the old watermark cannot be decoded) |
+| 删除盲水印 (Delete) | Removes only runs that decode with the current password; "force" clears every zero-width character while keeping a leading BOM | Yes (no write when nothing is found) |
+
+- **Python interoperability**: the algorithm mirrors `text_blind_watermark` 0.4.2 + `crypt_tool` 0.1.3 (password-seeded LCG → per-byte XOR → MSB-first bits → U+2060/U+FEFF). Go vectors are compared character-for-character with vectors generated by Python. Plaintext is UTF-8 bytes: one byte = eight invisible characters (a Chinese character is usually three bytes). A leading U+FEFF is handled as a possible BOM.
+- **Password rules**: adding and updating **require a non-empty password**; parsing and deleting **accept an empty password** for legacy watermarks. The password is a `secret` setting stored in the local credential store, not in the plain settings file. To parse someone else's watermark, type their password into the new "parse password" field and click the "解析盲水印" button (the button saves pending secrets first): that value is used only for parsing and never replaces your watermark password. Leaving it empty falls back to the watermark password. An empty "old password" falls back to the current one. If the old watermark cannot be decoded, update stops unless "force" is enabled.
+- **Limits**: the cipher only obscures data; there is no integrity check, so a decoded result does not prove origin. Parsing rejects invalid UTF-8 and control characters, but a wrong password may still produce printable text by chance. Enable "verify plaintext" to require an exact match with the configured watermark. Passwords and plaintext are never written to responses or logs (except the parse result itself).
+- **Write-back strategy**: reads the bytes on disk (not the normalized document text), then `space.write_file` guarded by SHA-256 / ModTime; refuses on dirty and aborts on conflict. The watermark is invisible but really enters the file bytes and travels with copies/exports. The cursor jumps and the undo chain breaks, so save first.
+- **Configuration (7 items)**: `watermark` (plaintext), `password` (secret), `oldPassword` (secret), `parsePassword` (secret), `position` (`end` / `random`, default end), `verifyPlain` (require exact plaintext match), `force` (overwrite or clear). Add, Parse and Update have buttons in the plugin settings panel, so editing settings then clicking the button is enough; Delete lives in the command palette.
+- CLI dry run: `go run ./tools/run -plugin plugins/blind_watermark -command add -doc <file> -config '{"watermark":"版权所有"}' -secrets '{"password":"p@ssw0rd"}' -args '{"dryRun":true}'`. To parse someone else's watermark, pass `-secrets '{"parsePassword":"their-password"}'`.
+- Acceptance fixtures live in `testdata/blind_watermark/`: a clean sample, files watermarked by the Python reference, empty/foreign password samples, pinned vectors and metadata; byte-exact alignment is checked in `plugins/blind_watermark/golden_test.go`.
+
 ## Color themes
 
 Four ArcMD style configuration files are provided in `style/`, all ported from Typora's obscurefreeman themes. Each file contains both the light and dark palettes.
@@ -177,12 +201,13 @@ All four share the same light palette (ArcMD's default light colors); only the d
 ## Building
 
 ```bash
-bash tools/build.sh                 # Build all four plugins as wasip1 wasm
+bash tools/build.sh                 # Build all five plugins as wasip1 wasm
 go test ./...                       # Unit tests + real-wasm end-to-end tests + parity checks against real markdownlint
 go run ./tools/pack                 # Build installable zips into dist/
 go run ./tools/run -plugin plugins/markdownlint -command lint -doc README.md                  # run once, print the Response
 go run ./tools/run -plugin plugins/spellcheck -command check-selection -doc testdata/spellcheck/issues.md -sel 8:37   # with a selection (UTF-16 units)
 go run ./tools/run -plugin plugins/forcewrap -command preview -doc testdata/forcewrap/sample.md   # preview wrapping, no write
+go run ./tools/run -plugin plugins/blind_watermark -command parse -doc README.md -secrets '{"password":"p@ssw0rd"}'   # parse a watermark
 go run ./tools/dictcheck -defaults  # validate word lists (-doc / -dir / -defaults)
 go run ./tools/jiebadict -in <jieba>/dict.txt -out plugins/forcewrap/dict/dict.bin   # regenerate the precompiled dictionary (optional)
 ```
@@ -212,9 +237,11 @@ plugins/        Plugins (each with arcmd-plugin.json + main.go + plugin.wasm)
     dict/       Precompiled jieba binary index + unigram DAG segmentation; data.go embeds dict.bin
     words/      Parses the ```force-wrap block ([words] section) from the space word list
     config/     Embedded index ⊕ space word list → dict.Dict
+  blind_watermark/ Zero-width text watermark: add / parse / update / remove, rewrites the whole file
+    wm/         LCG+XOR bit stream, U+2060/U+FEFF codec, BOM and multi-run handling
 tools/
   harness/      Host harness: runs real wasm with wazero, implements arcmd.call / read_result
-  run/          Runs a plugin once from the CLI and prints the Response (supports -sel)
+  run/          Runs a plugin once from the CLI and prints the Response (supports -sel, -config and -secrets)
   dictcheck/    Validates a word-list document, reporting every file:line error
   jiebadict/    Build-time compiler from jieba dict.txt to a binary index (zero parsing at runtime)
   pack/         Builds zips (manifest at archive root, entry validation, fixed timestamps for reproducibility)
@@ -222,7 +249,7 @@ tools/
   build.sh      Batch build with GOOS=wasip1 GOARCH=wasm
 templates/      Starter word-list documents (copy one into a space)
 dist/           Installable zips
-testdata/       Acceptance samples (lint with markers / clean version / before-and-after spacing / force-wrap golden) + baseline output from real markdownlint
+testdata/       Acceptance samples (lint with markers / clean version / before-and-after spacing / force-wrap and blind-watermark golden) + baseline output from real markdownlint
 ```
 
 ## Constraints
