@@ -5,6 +5,7 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
@@ -16,11 +17,20 @@ import (
 // matches the bytes on disk.
 func TestPackLayout(t *testing.T) {
 	out := t.TempDir()
-	p, size, sum, err := Pack(filepath.Join("..", "..", "plugins", "markdownlint"), out)
+	pluginDir := filepath.Join("..", "..", "plugins", "markdownlint")
+	p, size, sum, err := Pack(pluginDir, out)
 	if err != nil {
 		t.Fatalf("pack: %v", err)
 	}
-	if want := "dev.arcmd.markdownlint-0.1.0.zip"; filepath.Base(p) != want {
+	manBytes, err := os.ReadFile(filepath.Join(pluginDir, "arcmd-plugin.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var source Manifest
+	if err := json.Unmarshal(manBytes, &source); err != nil {
+		t.Fatalf("source manifest: %v", err)
+	}
+	if want := fmt.Sprintf("dev.arcmd.markdownlint-%s.zip", source.Version); filepath.Base(p) != want {
 		t.Errorf("archive name = %q, want %q", filepath.Base(p), want)
 	}
 	st, err := os.Stat(p)
@@ -66,8 +76,8 @@ func TestPackLayout(t *testing.T) {
 	if err := json.NewDecoder(rc).Decode(&man); err != nil {
 		t.Fatalf("manifest in archive: %v", err)
 	}
-	if man.ID != "dev.arcmd.markdownlint" || man.Version != "0.1.0" {
-		t.Errorf("manifest = %+v", man)
+	if man.ID != source.ID || man.Version != source.Version {
+		t.Errorf("manifest = %+v, source = %+v", man, source)
 	}
 }
 
