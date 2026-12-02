@@ -14,18 +14,18 @@ English: [README_en.md](README_en.md)
 
 | 插件 | 作用 | 权限 |
 | --- | --- | --- |
-| `markdownlint` 0.1.0 | 32 条规则检查 + 自动修复 | `document:read`、`space:read`、`space:write` |
-| `md-padding` 0.1.0 | 中文与英文/数字之间补空格，整文件写回 | `document:read`、`space:read`、`space:write` |
-| `spellcheck` 0.1.0 | 术语 / 重字 / 重词 / 全角 / 英文拼写，只报不改，输出可复制的补丁块 | `document:read`、`space:read` |
+| `markdownlint` 0.1.1 | 32 条规则检查 + 自动修复 | `document:read`、`space:read`、`space:write` |
+| `md-padding` 0.1.1 | 中文与英文/数字之间补空格，整文件写回 | `document:read`、`space:read`、`space:write` |
+| `spellcheck` 0.1.1 | 术语 / 重字 / 重词 / 全角 / 英文拼写，只报不改，输出可复制的补丁块 | `document:read`、`space:read` |
 
 ## 下载
 
 | 文件 | 用途 | 来源 |
 | --- | --- | --- |
-| [dev.arcmd.markdownlint-0.1.0.zip](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/download/v0.1.0/dev.arcmd.markdownlint-0.1.0.zip) | md 语法检查 + 自动修复 | [v0.1.0](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/tag/v0.1.0) |
-| [dev.arcmd.md-padding-0.1.0.zip](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/download/v0.1.0/dev.arcmd.md-padding-0.1.0.zip) | 中英混排补空格 | [v0.1.0](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/tag/v0.1.0) |
-| [dev.arcmd.spellcheck-0.1.0.zip](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/download/spellcheck-v0.1.0/dev.arcmd.spellcheck-0.1.0.zip) | 拼写检查（只报不改） | [spellcheck-v0.1.0](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/tag/spellcheck-v0.1.0) |
-| [拼写检查词表.md](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/download/spellcheck-v0.1.0/spellcheck-wordlist.md) | 可选词表模板。下载名是 `spellcheck-wordlist.md`（GitHub 不允许中文附件名），拷进空间根后改回 `拼写检查词表.md` | [spellcheck-v0.1.0](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/tag/spellcheck-v0.1.0) |
+| [dev.arcmd.markdownlint-0.1.1.zip](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/download/dev.arcmd.markdownlint-v0.1.1/dev.arcmd.markdownlint-0.1.1.zip) | md 语法检查 + 自动修复 | [dev.arcmd.markdownlint-v0.1.1](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/tag/dev.arcmd.markdownlint-v0.1.1) |
+| [dev.arcmd.md-padding-0.1.1.zip](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/download/dev.arcmd.md-padding-v0.1.1/dev.arcmd.md-padding-0.1.1.zip) | 中英混排补空格 | [dev.arcmd.md-padding-v0.1.1](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/tag/dev.arcmd.md-padding-v0.1.1) |
+| [dev.arcmd.spellcheck-0.1.1.zip](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/download/dev.arcmd.spellcheck-v0.1.1/dev.arcmd.spellcheck-0.1.1.zip) | 拼写检查（只报不改） | [dev.arcmd.spellcheck-v0.1.1](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/tag/dev.arcmd.spellcheck-v0.1.1) |
+| [拼写检查词表.md](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/download/dev.arcmd.spellcheck-v0.1.1/spellcheck-wordlist.md) | 可选词表模板。下载名是 `spellcheck-wordlist.md`（GitHub 不允许中文附件名），拷进空间根后改回 `拼写检查词表.md` | [dev.arcmd.spellcheck-v0.1.1](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/tag/dev.arcmd.spellcheck-v0.1.1) |
 | [Chernobyl.json](https://raw.githubusercontent.com/H1DDENADM1N/ArcMD-Plugin/main/style/Chernobyl.json) | 配色主题 | 仓库 `style/Chernobyl.json`，未作为 release 附件 |
 
 > `dist/*.zip` 是按当前源码在本地重新构建的产物，**可能与 release 附件不是逐字节相同**（manifest 行尾、Go 工具链补丁版本都会改变哈希）。请以 Release 页面公布的 SHA-256 为准；`plugin.wasm` 已包含在 zip 中，不用单独下载。
@@ -34,9 +34,9 @@ English: [README_en.md](README_en.md)
 >
 > | 附件 | SHA-256 |
 > | --- | --- |
-> | `dev.arcmd.markdownlint-0.1.0.zip` | `cc361d922223dada226e6e7c97d8143a1d339ab44f26c44e9ec851a414ebd66a` |
-> | `dev.arcmd.md-padding-0.1.0.zip` | `06e0cf2383817b8dff4ed93be11d470bd283a7ca65e199281929a5be833ba097` |
-> | `dev.arcmd.spellcheck-0.1.0.zip` | `3a9f7689196c8d66bfdc0dbb1f32c73bb68ef752e3c1e3acf7f2dc1f1e17a95e` |
+> | `dev.arcmd.markdownlint-0.1.1.zip` | `4068f1cd17cbd8054856aa0daa353c18a4de9643f2b378c812611521c82d48ad` |
+> | `dev.arcmd.md-padding-0.1.1.zip` | `a433a9e42410757e516d03743c83467bc5ffd31371f781c34fd034e735b8970e` |
+> | `dev.arcmd.spellcheck-0.1.1.zip` | `ba5dbc5ec6f8befeed6037df662e5c4984aa3678a7e4fcf7fc0793eafff99c4f` |
 
 ## 安装
 

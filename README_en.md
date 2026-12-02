@@ -14,18 +14,18 @@ A personal collection of [ArcMD](https://github.com/Ciao1019/ArcMD) plugins. Cur
 
 | Plugin | What it does | Permissions |
 | --- | --- | --- |
-| `markdownlint` 0.1.0 | 32 rule checks + automatic fixes | `document:read`, `space:read`, `space:write` |
-| `md-padding` 0.1.0 | Adds spaces between CJK and Latin text/digits, rewriting the whole file | `document:read`, `space:read`, `space:write` |
-| `spellcheck` 0.1.0 | Terms, repeated chars/words, full-width letters, English spelling — report-only, with a copyable patch block | `document:read`, `space:read` |
+| `markdownlint` 0.1.1 | 32 rule checks + automatic fixes | `document:read`, `space:read`, `space:write` |
+| `md-padding` 0.1.1 | Adds spaces between CJK and Latin text/digits, rewriting the whole file | `document:read`, `space:read`, `space:write` |
+| `spellcheck` 0.1.1 | Terms, repeated chars/words, full-width letters, English spelling — report-only, with a copyable patch block | `document:read`, `space:read` |
 
 ## Download
 
 | File | What it is | Source |
 | --- | --- | --- |
-| [dev.arcmd.markdownlint-0.1.0.zip](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/download/v0.1.0/dev.arcmd.markdownlint-0.1.0.zip) | Markdown lint + automatic fixes | [v0.1.0](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/tag/v0.1.0) |
-| [dev.arcmd.md-padding-0.1.0.zip](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/download/v0.1.0/dev.arcmd.md-padding-0.1.0.zip) | CJK–Latin spacing | [v0.1.0](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/tag/v0.1.0) |
-| [dev.arcmd.spellcheck-0.1.0.zip](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/download/spellcheck-v0.1.0/dev.arcmd.spellcheck-0.1.0.zip) | Spell check (report-only) | [spellcheck-v0.1.0](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/tag/spellcheck-v0.1.0) |
-| [拼写检查词表.md](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/download/spellcheck-v0.1.0/spellcheck-wordlist.md) | Optional starter word list. Downloads as `spellcheck-wordlist.md` (GitHub rejects non-ASCII asset names); rename it to `拼写检查词表.md` when you copy it into the space root | [spellcheck-v0.1.0](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/tag/spellcheck-v0.1.0) |
+| [dev.arcmd.markdownlint-0.1.1.zip](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/download/dev.arcmd.markdownlint-v0.1.1/dev.arcmd.markdownlint-0.1.1.zip) | Markdown lint + automatic fixes | [dev.arcmd.markdownlint-v0.1.1](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/tag/dev.arcmd.markdownlint-v0.1.1) |
+| [dev.arcmd.md-padding-0.1.1.zip](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/download/dev.arcmd.md-padding-v0.1.1/dev.arcmd.md-padding-0.1.1.zip) | CJK–Latin spacing | [dev.arcmd.md-padding-v0.1.1](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/tag/dev.arcmd.md-padding-v0.1.1) |
+| [dev.arcmd.spellcheck-0.1.1.zip](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/download/dev.arcmd.spellcheck-v0.1.1/dev.arcmd.spellcheck-0.1.1.zip) | Spell check (report-only) | [dev.arcmd.spellcheck-v0.1.1](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/tag/dev.arcmd.spellcheck-v0.1.1) |
+| [拼写检查词表.md](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/download/dev.arcmd.spellcheck-v0.1.1/spellcheck-wordlist.md) | Optional starter word list. Downloads as `spellcheck-wordlist.md` (GitHub rejects non-ASCII asset names); rename it to `拼写检查词表.md` when you copy it into the space root | [dev.arcmd.spellcheck-v0.1.1](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/tag/dev.arcmd.spellcheck-v0.1.1) |
 | [Chernobyl.json](https://raw.githubusercontent.com/H1DDENADM1N/ArcMD-Plugin/main/style/Chernobyl.json) | Color theme | Repo file `style/Chernobyl.json`; not attached to a release |
 
 > The zips in `dist/` are rebuilt from the current source and **may not be byte-identical to the release assets** (manifest line endings and Go toolchain patch releases both change the digest). Treat the SHA-256 values published on the Release page as authoritative. `plugin.wasm` is already inside each zip; there is no separate download.
@@ -34,9 +34,9 @@ A personal collection of [ArcMD](https://github.com/Ciao1019/ArcMD) plugins. Cur
 >
 > | Asset | SHA-256 |
 > | --- | --- |
-> | `dev.arcmd.markdownlint-0.1.0.zip` | `cc361d922223dada226e6e7c97d8143a1d339ab44f26c44e9ec851a414ebd66a` |
-> | `dev.arcmd.md-padding-0.1.0.zip` | `06e0cf2383817b8dff4ed93be11d470bd283a7ca65e199281929a5be833ba097` |
-> | `dev.arcmd.spellcheck-0.1.0.zip` | `3a9f7689196c8d66bfdc0dbb1f32c73bb68ef752e3c1e3acf7f2dc1f1e17a95e` |
+> | `dev.arcmd.markdownlint-0.1.1.zip` | `4068f1cd17cbd8054856aa0daa353c18a4de9643f2b378c812611521c82d48ad` |
+> | `dev.arcmd.md-padding-0.1.1.zip` | `a433a9e42410757e516d03743c83467bc5ffd31371f781c34fd034e735b8970e` |
+> | `dev.arcmd.spellcheck-0.1.1.zip` | `ba5dbc5ec6f8befeed6037df662e5c4984aa3678a7e4fcf7fc0793eafff99c4f` |
 
 ## Installation
 
