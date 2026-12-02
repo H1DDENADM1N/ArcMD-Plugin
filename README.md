@@ -27,8 +27,8 @@ English: [README_en.md](README_en.md)
 | [dev.arcmd.md-padding-0.1.1.zip](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/download/dev.arcmd.md-padding-v0.1.1/dev.arcmd.md-padding-0.1.1.zip) | 中英混排补空格 | [dev.arcmd.md-padding-v0.1.1](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/tag/dev.arcmd.md-padding-v0.1.1) |
 | [dev.arcmd.spellcheck-0.1.1.zip](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/download/dev.arcmd.spellcheck-v0.1.1/dev.arcmd.spellcheck-0.1.1.zip) | 拼写检查（只报不改） | [dev.arcmd.spellcheck-v0.1.1](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/tag/dev.arcmd.spellcheck-v0.1.1) |
 | [拼写检查词表.md](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/download/dev.arcmd.spellcheck-v0.1.1/spellcheck-wordlist.md) | 可选词表模板。下载名是 `spellcheck-wordlist.md`（GitHub 不允许中文附件名），拷进空间根后改回 `拼写检查词表.md` | [dev.arcmd.spellcheck-v0.1.1](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/tag/dev.arcmd.spellcheck-v0.1.1) |
-| `dev.arcmd.force-wrap-0.1.0.zip` | 按词级强制换行 | 尚未发布 release；先用 `dist/` 里的本地构建包，或按「构建」自行生成 |
-| [强制换行词表.md](https://raw.githubusercontent.com/H1DDENADM1N/ArcMD-Plugin/main/templates/%E5%BC%BA%E5%88%B6%E6%8D%A2%E8%A1%8C%E8%AF%8D%E8%A1%A8.md) | 可选外置词表模板，拷进空间根即用（文件名保持 `强制换行词表.md`） | 仓库 `templates/强制换行词表.md`，未作为 release 附件 |
+| [dev.arcmd.force-wrap-0.1.0.zip](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/download/dev.arcmd.force-wrap-v0.1.0/dev.arcmd.force-wrap-0.1.0.zip) | 按词级强制换行 | [dev.arcmd.force-wrap-v0.1.0](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/tag/dev.arcmd.force-wrap-v0.1.0) |
+| [强制换行词表.md](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/download/dev.arcmd.force-wrap-v0.1.0/force-wrap-wordlist.md) | 可选外置词表模板。下载名是 `force-wrap-wordlist.md`（GitHub 不允许中文附件名），拷进空间根后改回 `强制换行词表.md` | [dev.arcmd.force-wrap-v0.1.0](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/tag/dev.arcmd.force-wrap-v0.1.0) |
 | [Chernobyl.json](https://raw.githubusercontent.com/H1DDENADM1N/ArcMD-Plugin/main/style/Chernobyl.json) | 配色主题 | 仓库 `style/Chernobyl.json`，未作为 release 附件 |
 
 > `dist/*.zip` 是按当前源码在本地重新构建的产物，**可能与 release 附件不是逐字节相同**（manifest 行尾、Go 工具链补丁版本都会改变哈希）。请以 Release 页面公布的 SHA-256 为准；`plugin.wasm` 已包含在 zip 中，不用单独下载。
@@ -40,9 +40,7 @@ English: [README_en.md](README_en.md)
 > | `dev.arcmd.markdownlint-0.1.1.zip` | `4068f1cd17cbd8054856aa0daa353c18a4de9643f2b378c812611521c82d48ad` |
 > | `dev.arcmd.md-padding-0.1.1.zip` | `a433a9e42410757e516d03743c83467bc5ffd31371f781c34fd034e735b8970e` |
 > | `dev.arcmd.spellcheck-0.1.1.zip` | `ba5dbc5ec6f8befeed6037df662e5c4984aa3678a7e4fcf7fc0793eafff99c4f` |
->
-> `dev.arcmd.force-wrap-0.1.0.zip` 尚无 release，本地构建产物的 SHA-256 是
-> `f8c84a8f7312678e79b06b639a328018e7840eea6bf63ff160d52fb8355c1121`（重新构建会变，仅作参考）。
+> | `dev.arcmd.force-wrap-0.1.0.zip` | `f8c84a8f7312678e79b06b639a328018e7840eea6bf63ff160d52fb8355c1121` |
 
 ## 安装
 
