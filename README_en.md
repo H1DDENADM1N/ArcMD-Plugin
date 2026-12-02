@@ -2,7 +2,7 @@
 
 中文: [README.md](README.md)
 
-A personal collection of [ArcMD](https://github.com/Ciao1019/ArcMD) plugins. Currently three plugins: a Markdown linter/fixer, a CJK–Latin spacing helper, and a spell checker (terms / repeated characters / repeated words / full-width letters / English spelling, report-only). A color theme is also included: `style/Chernobyl.json`.
+A personal collection of [ArcMD](https://github.com/Ciao1019/ArcMD) plugins. Currently four plugins: a Markdown linter/fixer, a CJK–Latin spacing helper, a spell checker (terms / repeated characters / repeated words / full-width letters / English spelling, report-only), and a forced line wrapper (breaks over-long body lines at word boundaries, with dictionary-based Chinese segmentation). A color theme is also included: `style/Chernobyl.json`.
 
 | Plugin screenshots | | |
 | --- | --- | --- |
@@ -17,6 +17,7 @@ A personal collection of [ArcMD](https://github.com/Ciao1019/ArcMD) plugins. Cur
 | `markdownlint` 0.1.1 | 32 rule checks + automatic fixes | `document:read`, `space:read`, `space:write` |
 | `md-padding` 0.1.1 | Adds spaces between CJK and Latin text/digits, rewriting the whole file | `document:read`, `space:read`, `space:write` |
 | `spellcheck` 0.1.1 | Terms, repeated chars/words, full-width letters, English spelling — report-only, with a copyable patch block | `document:read`, `space:read` |
+| `force-wrap` 0.1.0 | Hard-wraps body lines that exceed a set width at word boundaries, dictionary-based Chinese segmentation, rewrites the whole file | `document:read`, `space:read`, `space:write` |
 
 ## Download
 
@@ -26,6 +27,8 @@ A personal collection of [ArcMD](https://github.com/Ciao1019/ArcMD) plugins. Cur
 | [dev.arcmd.md-padding-0.1.1.zip](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/download/dev.arcmd.md-padding-v0.1.1/dev.arcmd.md-padding-0.1.1.zip) | CJK–Latin spacing | [dev.arcmd.md-padding-v0.1.1](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/tag/dev.arcmd.md-padding-v0.1.1) |
 | [dev.arcmd.spellcheck-0.1.1.zip](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/download/dev.arcmd.spellcheck-v0.1.1/dev.arcmd.spellcheck-0.1.1.zip) | Spell check (report-only) | [dev.arcmd.spellcheck-v0.1.1](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/tag/dev.arcmd.spellcheck-v0.1.1) |
 | [拼写检查词表.md](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/download/dev.arcmd.spellcheck-v0.1.1/spellcheck-wordlist.md) | Optional starter word list. Downloads as `spellcheck-wordlist.md` (GitHub rejects non-ASCII asset names); rename it to `拼写检查词表.md` when you copy it into the space root | [dev.arcmd.spellcheck-v0.1.1](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/tag/dev.arcmd.spellcheck-v0.1.1) |
+| `dev.arcmd.force-wrap-0.1.0.zip` | Word-boundary forced line wrapping | No release yet; use the locally built package in `dist/`, or build it yourself (see Building) |
+| [强制换行词表.md](https://raw.githubusercontent.com/H1DDENADM1N/ArcMD-Plugin/main/templates/%E5%BC%BA%E5%88%B6%E6%8D%A2%E8%A1%8C%E8%AF%8D%E8%A1%A8.md) | Optional external word list; copy into the space root as-is (keep the name `强制换行词表.md`) | Repo file `templates/强制换行词表.md`; not attached to a release |
 | [Chernobyl.json](https://raw.githubusercontent.com/H1DDENADM1N/ArcMD-Plugin/main/style/Chernobyl.json) | Color theme | Repo file `style/Chernobyl.json`; not attached to a release |
 
 > The zips in `dist/` are rebuilt from the current source and **may not be byte-identical to the release assets** (manifest line endings and Go toolchain patch releases both change the digest). Treat the SHA-256 values published on the Release page as authoritative. `plugin.wasm` is already inside each zip; there is no separate download.
@@ -37,6 +40,9 @@ A personal collection of [ArcMD](https://github.com/Ciao1019/ArcMD) plugins. Cur
 > | `dev.arcmd.markdownlint-0.1.1.zip` | `4068f1cd17cbd8054856aa0daa353c18a4de9643f2b378c812611521c82d48ad` |
 > | `dev.arcmd.md-padding-0.1.1.zip` | `a433a9e42410757e516d03743c83467bc5ffd31371f781c34fd034e735b8970e` |
 > | `dev.arcmd.spellcheck-0.1.1.zip` | `ba5dbc5ec6f8befeed6037df662e5c4984aa3678a7e4fcf7fc0793eafff99c4f` |
+>
+> `dev.arcmd.force-wrap-0.1.0.zip` has no release yet; the locally built package has SHA-256
+> `f8c84a8f7312678e79b06b639a328018e7840eea6bf63ff160d52fb8355c1121` (it changes on rebuild — reference only).
 
 ## Installation
 
@@ -45,9 +51,10 @@ Ready-made packages are also in `dist/`:
 1. Press `⌘⇧L` to open the library, then select **Plugins** on the left.
 2. Click the **+** button in the upper-right corner (tooltip: "Install plugin from local .zip") and pick one of the
    zips from the download table.
-3. Confirm the permission dialog (markdownlint and md-padding need "read document + read/write space files"; spellcheck
-   only needs "read document + read space files").
-4. After installation, search the command palette (`⌘K`) for 检查 Markdown 规范, 检查并修复 Markdown, 中英文排版, or 拼写检查.
+3. Confirm the permission dialog (markdownlint, md-padding and force-wrap need "read document + read/write space files";
+   spellcheck only needs "read document + read space files").
+4. After installation, search the command palette (`⌘K`) for 检查 Markdown 规范, 检查并修复 Markdown, 中英文排版,
+   拼写检查, 强制换行, or 强制换行预览.
 
 ## Plugin details
 
@@ -117,6 +124,22 @@ Two commands:
   document).
 - Rules, patch-block format, the apply protocol, and 25 acceptance cases: [docs/spellcheck-spec.md](docs/spellcheck-spec.md) (Chinese).
 
+### force-wrap: forced line wrapping
+
+Two commands:
+
+| Command | Behavior | Writes to file? |
+| --- | --- | --- |
+| 强制换行 (Force wrap) | Breaks over-long body lines at word boundaries, rewriting the whole file | Yes (refuses when dirty) |
+| 强制换行预览 (Force wrap preview) | Previews the breaks to be inserted (before/after table, up to 10 rows), no write | No |
+
+- **Word-boundary breaks only**: Chinese is segmented with an embedded jieba dictionary (precompiled index of 349k words, ~20 ms cold load) using a unigram DAG; Latin runs are split on whitespace. Inline code, `$formulas$`, links and images, and autolinks are kept whole. Structural lines (frontmatter, fenced code, `$$` math blocks, headings, tables, blockquotes, lists, HTML, indented code) are skipped by default. A single unbreakable over-long token is kept whole and counted.
+- **Counting and breaks**: by default display width (CJK / full-width = 2 columns, Latin = 1) with an 80-column limit ≈ 40 Chinese characters; breaks default to Markdown hard breaks (two spaces + newline), with `\\\n` or bare `\n` as options. Punctuation that may not start a line sticks to the preceding word; the result is **idempotent** (re-running changes nothing) and CRLF is preserved.
+- **Write-back strategy**: reads the bytes on disk (not the normalized document text), then `space.write_file` guarded by SHA-256 / ModTime; refuses on dirty and aborts on conflict. The cursor jumps and the undo chain breaks, so this is a "save, then run once" command — not live auto-wrapping.
+- **External word list**: the general dictionary sometimes splits on single characters (e.g. 「断行」becomes 「断|行」). As with spellcheck, a Markdown document in your space (default `强制换行词表.md`) supplies the missing words; only the first ```` ```force-wrap ```` block's `[words]` section is read, one word per line. Editing the list needs no reinstall. Without the document the embedded dictionary is used; a broken document still contributes its parseable lines plus a warning. Starter template: [`templates/强制换行词表.md`](templates/强制换行词表.md); format and validation: [docs/force-wrap-dict.md](docs/force-wrap-dict.md) (Chinese).
+- **Configuration (5 items)**: `maxChars` (line limit, default 80), `countBy` (`displayWidth` / `codePoints`), `breakMode` (`hard` / `backslash` / `soft`), `skipStructural` (skip structural lines, on by default), `dictionary` (word-list document path). With code-point counting, consider lowering the limit to 50–60.
+- Acceptance fixtures live in `testdata/forcewrap/`; the byte-exact expected output is pinned in `plugins/forcewrap/golden_test.go`.
+
 ## Color theme: Chernobyl
 
 `style/Chernobyl.json` is an ArcMD style configuration file; both light and dark palettes live in the same file.
@@ -142,12 +165,14 @@ Two commands:
 ## Building
 
 ```bash
-bash tools/build.sh                 # Build all three plugins as wasip1 wasm
+bash tools/build.sh                 # Build all four plugins as wasip1 wasm
 go test ./...                       # Unit tests + real-wasm end-to-end tests + parity checks against real markdownlint
 go run ./tools/pack                 # Build installable zips into dist/
 go run ./tools/run -plugin plugins/markdownlint -command lint -doc README.md                  # run once, print the Response
 go run ./tools/run -plugin plugins/spellcheck -command check-selection -doc testdata/spellcheck/issues.md -sel 8:37   # with a selection (UTF-16 units)
+go run ./tools/run -plugin plugins/forcewrap -command preview -doc testdata/forcewrap/sample.md   # preview wrapping, no write
 go run ./tools/dictcheck -defaults  # validate word lists (-doc / -dir / -defaults)
+go run ./tools/jiebadict -in <jieba>/dict.txt -out plugins/forcewrap/dict/dict.bin   # regenerate the precompiled dictionary (optional)
 ```
 
 For post-install verification, see **[docs/testing.md](docs/testing.md)** — test files, seven cases, 29 lines of
@@ -170,16 +195,22 @@ plugins/        Plugins (each with arcmd-plugin.json + main.go + plugin.wasm)
     dict/       Word-list parsing (```spellcheck block) + embedded default list
     config/     Embedded ⊕ space list → checker.Options
     encheck/    English dictionary (gospell + gzipped en_US); data/ holds the blob
+  forcewrap/    Word-boundary forced line wrapping, rewrites the whole file
+    wrap/       Lexer + structural-line protection + greedy packing (Transform engine)
+    dict/       Precompiled jieba binary index + unigram DAG segmentation; data.go embeds dict.bin
+    words/      Parses the ```force-wrap block ([words] section) from the space word list
+    config/     Embedded index ⊕ space word list → dict.Dict
 tools/
   harness/      Host harness: runs real wasm with wazero, implements arcmd.call / read_result
   run/          Runs a plugin once from the CLI and prints the Response (supports -sel)
   dictcheck/    Validates a word-list document, reporting every file:line error
+  jiebadict/    Build-time compiler from jieba dict.txt to a binary index (zero parsing at runtime)
   pack/         Builds zips (manifest at archive root, entry validation, fixed timestamps for reproducibility)
   manifestcheck/Validates manifests using the rules from internal/plugin/manifest.go
   build.sh      Batch build with GOOS=wasip1 GOARCH=wasm
-templates/      Starter word-list document (generated by dictcheck -emit, copy it into a space)
+templates/      Starter word-list documents (copy one into a space)
 dist/           Installable zips
-testdata/       Acceptance samples (lint with markers / clean version / before-and-after spacing) + baseline output from real markdownlint
+testdata/       Acceptance samples (lint with markers / clean version / before-and-after spacing / force-wrap golden) + baseline output from real markdownlint
 ```
 
 ## Constraints

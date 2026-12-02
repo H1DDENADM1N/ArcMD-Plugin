@@ -1,0 +1,76 @@
+{
+  "id": "dev.arcmd.force-wrap",
+  "name": "强制换行",
+  "version": "0.1.0",
+  "description": "按词级把超过设定宽度的正文行强制换行，中文按词典分词，不拆开英文单词。整文件写回，要求文档已保存。",
+  "author": "H1DDENADM1N",
+  "license": "MIT",
+  "engine": "0.2.6",
+  "homepage": "https://github.com/H1DDENADM1N/ArcMD-Plugin",
+  "icon": "wrap-text",
+  "tags": ["markdown", "formatting", "wrap"],
+  "runtime": "wasm",
+  "main": "plugin.wasm",
+  "permissions": ["document:read", "space:read", "space:write"],
+  "contributes": {
+    "commands": [
+      {
+        "id": "wrap",
+        "title": "强制换行",
+        "when": "document",
+        "primary": true
+      },
+      {
+        "id": "preview",
+        "title": "强制换行预览",
+        "when": "document"
+      }
+    ],
+    "settings": [
+      {
+        "id": "maxChars",
+        "title": "每行最大字符数",
+        "description": "默认 80。按显示宽度计数时中文算 2 列、英文算 1 列；按码点计数时建议改为 50–60。",
+        "type": "string",
+        "default": "80"
+      },
+      {
+        "id": "countBy",
+        "title": "计数方式",
+        "description": "显示宽度贴合编辑器视觉行宽；码点计数按 Unicode 字符数计算。",
+        "type": "select",
+        "default": "displayWidth",
+        "options": [
+          { "value": "displayWidth", "label": "显示宽度（中文 2 列）" },
+          { "value": "codePoints", "label": "Unicode 码点" }
+        ]
+      },
+      {
+        "id": "breakMode",
+        "title": "换行写法",
+        "description": "使用 Markdown 硬换行，保证换行在渲染后仍然可见。",
+        "type": "select",
+        "default": "hard",
+        "options": [
+          { "value": "hard", "label": "行尾两空格 + 回车" },
+          { "value": "backslash", "label": "反斜杠 + 回车" },
+          { "value": "soft", "label": "仅回车" }
+        ]
+      },
+      {
+        "id": "skipStructural",
+        "title": "跳过结构行",
+        "description": "不处理代码围栏、表格、标题、链接与图片等结构行，只换行普通正文。",
+        "type": "bool",
+        "default": true
+      },
+      {
+        "id": "dictionary",
+        "title": "外置词表文档",
+        "description": "空间里的 Markdown 文档路径，留空用 强制换行词表.md；只需补内嵌词典缺的词。",
+        "type": "string",
+        "default": "强制换行词表.md"
+      }
+    ]
+  }
+}

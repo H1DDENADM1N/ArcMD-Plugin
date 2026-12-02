@@ -2,7 +2,7 @@
 
 English: [README_en.md](README_en.md)
 
-个人自用的 [ArcMD](https://github.com/Ciao1019/ArcMD) 插件合集。目前三个插件：md 语法检查与修复；中英混排补空格；拼写检查（术语 / 重字 / 重词 / 全角 / 英文拼写，只报不改）。另外提供一份配色主题：`style\Chernobyl.json`
+个人自用的 [ArcMD](https://github.com/Ciao1019/ArcMD) 插件合集。目前四个插件：md 语法检查与修复；中英混排补空格；拼写检查（术语 / 重字 / 重词 / 全角 / 英文拼写，只报不改）；强制换行（按词级把超长正文行断行，中文走词典分词）。另外提供一份配色主题：`style\Chernobyl.json`
 
 | 插件截图 | | |
 | --- | --- | --- |
@@ -17,6 +17,7 @@ English: [README_en.md](README_en.md)
 | `markdownlint` 0.1.1 | 32 条规则检查 + 自动修复 | `document:read`、`space:read`、`space:write` |
 | `md-padding` 0.1.1 | 中文与英文/数字之间补空格，整文件写回 | `document:read`、`space:read`、`space:write` |
 | `spellcheck` 0.1.1 | 术语 / 重字 / 重词 / 全角 / 英文拼写，只报不改，输出可复制的补丁块 | `document:read`、`space:read` |
+| `force-wrap` 0.1.0 | 按词级把超过设定宽度的正文行强制换行，中文词典分词，整文件写回 | `document:read`、`space:read`、`space:write` |
 
 ## 下载
 
@@ -26,6 +27,8 @@ English: [README_en.md](README_en.md)
 | [dev.arcmd.md-padding-0.1.1.zip](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/download/dev.arcmd.md-padding-v0.1.1/dev.arcmd.md-padding-0.1.1.zip) | 中英混排补空格 | [dev.arcmd.md-padding-v0.1.1](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/tag/dev.arcmd.md-padding-v0.1.1) |
 | [dev.arcmd.spellcheck-0.1.1.zip](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/download/dev.arcmd.spellcheck-v0.1.1/dev.arcmd.spellcheck-0.1.1.zip) | 拼写检查（只报不改） | [dev.arcmd.spellcheck-v0.1.1](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/tag/dev.arcmd.spellcheck-v0.1.1) |
 | [拼写检查词表.md](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/download/dev.arcmd.spellcheck-v0.1.1/spellcheck-wordlist.md) | 可选词表模板。下载名是 `spellcheck-wordlist.md`（GitHub 不允许中文附件名），拷进空间根后改回 `拼写检查词表.md` | [dev.arcmd.spellcheck-v0.1.1](https://github.com/H1DDENADM1N/ArcMD-Plugin/releases/tag/dev.arcmd.spellcheck-v0.1.1) |
+| `dev.arcmd.force-wrap-0.1.0.zip` | 按词级强制换行 | 尚未发布 release；先用 `dist/` 里的本地构建包，或按「构建」自行生成 |
+| [强制换行词表.md](https://raw.githubusercontent.com/H1DDENADM1N/ArcMD-Plugin/main/templates/%E5%BC%BA%E5%88%B6%E6%8D%A2%E8%A1%8C%E8%AF%8D%E8%A1%A8.md) | 可选外置词表模板，拷进空间根即用（文件名保持 `强制换行词表.md`） | 仓库 `templates/强制换行词表.md`，未作为 release 附件 |
 | [Chernobyl.json](https://raw.githubusercontent.com/H1DDENADM1N/ArcMD-Plugin/main/style/Chernobyl.json) | 配色主题 | 仓库 `style/Chernobyl.json`，未作为 release 附件 |
 
 > `dist/*.zip` 是按当前源码在本地重新构建的产物，**可能与 release 附件不是逐字节相同**（manifest 行尾、Go 工具链补丁版本都会改变哈希）。请以 Release 页面公布的 SHA-256 为准；`plugin.wasm` 已包含在 zip 中，不用单独下载。
@@ -37,6 +40,9 @@ English: [README_en.md](README_en.md)
 > | `dev.arcmd.markdownlint-0.1.1.zip` | `4068f1cd17cbd8054856aa0daa353c18a4de9643f2b378c812611521c82d48ad` |
 > | `dev.arcmd.md-padding-0.1.1.zip` | `a433a9e42410757e516d03743c83467bc5ffd31371f781c34fd034e735b8970e` |
 > | `dev.arcmd.spellcheck-0.1.1.zip` | `ba5dbc5ec6f8befeed6037df662e5c4984aa3678a7e4fcf7fc0793eafff99c4f` |
+>
+> `dev.arcmd.force-wrap-0.1.0.zip` 尚无 release，本地构建产物的 SHA-256 是
+> `f8c84a8f7312678e79b06b639a328018e7840eea6bf63ff160d52fb8355c1121`（重新构建会变，仅作参考）。
 
 ## 安装
 
@@ -44,8 +50,8 @@ English: [README_en.md](README_en.md)
 
 1. `⌘⇧L` 打开「资料库」，左侧选「插件」
 2. 点右上角 **＋**（提示"从本地安装插件 (.zip)"），选下载表格里的 zip
-3. 确认权限弹窗（markdownlint / md-padding 要「读文档 + 读写空间文件」，spellcheck 只要「读文档 + 读空间文件」）
-4. 装好后在命令栏 `⌘K` 搜「检查 Markdown 规范」「检查并修复 Markdown」「中英文排版」「拼写检查」
+3. 确认权限弹窗（markdownlint / md-padding / force-wrap 要「读文档 + 读写空间文件」，spellcheck 只要「读文档 + 读空间文件」）
+4. 装好后在命令栏 `⌘K` 搜「检查 Markdown 规范」「检查并修复 Markdown」「中英文排版」「拼写检查」「强制换行」「强制换行预览」
 
 ## 插件说明
 
@@ -99,6 +105,22 @@ English: [README_en.md](README_en.md)
 - **配置项（2 项）**：`maxRows`（报告与补丁条数上限，默认 200）、`dictionary`（词表文档路径）。
 - 规则、补丁块格式、应用协议、25 条验收用例见 [docs/spellcheck-spec.md](docs/spellcheck-spec.md)。
 
+### force-wrap：强制换行
+
+两条命令：
+
+| 命令 | 行为 | 是否写文件 |
+| --- | --- | --- |
+| 强制换行 | 按词级把超过设定宽度的正文行断行，整文件写回 | 是（dirty 时拒绝） |
+| 强制换行预览 | 预览将插入的换行（前后对比表，最多 10 行），不写文件 | 否 |
+
+- **只在词边界断行**：中文用内嵌 jieba 词典（预编译索引 34.9 万词，冷加载约 20 ms）做 unigram DAG 分词，英文按空白切词；行内代码、`$公式$`、链接与图片、自动链接整体保留。结构行（frontmatter、代码围栏、`$$` 数学块、标题、表格、引用、列表、HTML、缩进代码）默认跳过。单个超长且不可拆的词整块保留并计入统计。
+- **计数与换行**：默认按显示宽度（中文/全角算 2 列、英文算 1 列），每行上限 80 列 ≈ 40 个汉字；换行默认写 Markdown 硬换行（行尾两空格 + 回车），也可选 `\\\n` 或纯 `\n`。行首禁则标点黏在前一词上，不会落到行首；换行结果**幂等**，重复执行不再变化，CRLF 原样保留。
+- **写回策略**：读磁盘原文（不是归一化的文档文本），`space.write_file` 带 SHA-256 / ModTime 守卫；dirty 拒绝、冲突放弃。光标会跳、撤销链会断，所以是「保存后手动执行一次」的命令，不是实时自动换行。
+- **外置词表**：通用词典缺词时会按单字切分（如「断行」断成「断|行」）。像 spellcheck 一样，空间里放一份 Markdown 文档（默认 `强制换行词表.md`）补缺词，只认其中第一个 ```` ```force-wrap ```` 块的 `[words]` 段，一行一词；改词表不用重装插件。没有文档就用内嵌词典，文档写坏也能用能解析的部分并给告警。起始模板在 [`templates/强制换行词表.md`](templates/强制换行词表.md)，格式与校验见 [docs/force-wrap-dict.md](docs/force-wrap-dict.md)。
+- **配置项（5 项）**：`maxChars`（每行上限，默认 80）、`countBy`（`displayWidth` / `codePoints`）、`breakMode`（`hard` / `backslash` / `soft`）、`skipStructural`（是否跳过结构行，默认开）、`dictionary`（词表文档路径）。按码点计数时建议把上限降到 50–60。
+- 验收夹具在 `testdata/forcewrap/`，逐字节固定输出见 `plugins/forcewrap/golden_test.go`。
+
 ## 配色主题：Chernobyl
 
 `style/Chernobyl.json` 是 ArcMD 的样式配置文件，亮色与暗色两套配色都在同一个文件里。
@@ -123,12 +145,14 @@ English: [README_en.md](README_en.md)
 ## 构建
 
 ```bash
-bash tools/build.sh                 # 构建三个插件为 wasip1 wasm
+bash tools/build.sh                 # 构建四个插件为 wasip1 wasm
 go test ./...                       # 单测 + 真实 wasm 端到端 + 与真 markdownlint 对拍
 go run ./tools/pack                 # 打成可安装的 zip，输出到 dist/
 go run ./tools/run -plugin plugins/markdownlint -command lint -doc README.md    # 命令行跑一次，看 Response
 go run ./tools/run -plugin plugins/spellcheck -command check-selection -doc testdata/spellcheck/issues.md -sel 8:37   # 带选区（UTF-16 码元）
+go run ./tools/run -plugin plugins/forcewrap -command preview -doc testdata/forcewrap/sample.md   # 强制换行预览，不写文件
 go run ./tools/dictcheck -defaults  # 校验词表（-doc / -dir / -defaults）
+go run ./tools/jiebadict -in <jieba>/dict.txt -out plugins/forcewrap/dict/dict.bin   # 重新生成预编译词典（可选）
 ```
 
 装好后怎么验：**[docs/testing.md](docs/testing.md)** —— 测试文件、七个用例、29 行逐条期望结果、排障表。
@@ -149,16 +173,22 @@ plugins/        插件（每个含 arcmd-plugin.json + main.go + plugin.wasm）
     dict/       词表解析（```spellcheck 块）+ 内嵌默认词表
     config/     内嵌 ⊕ 空间词表 → checker.Options
     encheck/    英文词典（gospell + gzip 后的 en_US），data/ 放词典本体
+  forcewrap/    按词级强制换行，整文件写回
+    wrap/       词法切分 + 结构行保护 + 贪心装箱（Transform 引擎）
+    dict/       预编译 jieba 二进制索引 + unigram DAG 分词，data.go embed dict.bin
+    words/      解析空间词表的 ```force-wrap 块（[words] 段）
+    config/     内嵌索引 ⊕ 空间词表 → dict.Dict
 tools/
   harness/      宿主 harness：wazero 跑真 wasm，实现 arcmd.call / read_result
   run/          命令行跑一次插件，看 Response（支持 -sel 选区）
   dictcheck/    校验词表文档，报出全部 file:line 错误
+  jiebadict/    构建期把 jieba dict.txt 预编译成二进制索引（运行时零解析）
   pack/         打 zip（清单必须在根目录、条目校验、固定时间戳保证可复现）
   manifestcheck/按 internal/plugin/manifest.go 的规则校验清单
   build.sh      GOOS=wasip1 GOARCH=wasm 批量构建
-templates/      起始词表文档（由 dictcheck -emit 生成，拷进空间即用）
+templates/      起始词表文档（拷进空间即用）
 dist/           可安装的 zip
-testdata/       验收样例（lint 埋点版 / 干净版 / 排版前后）+ 真 markdownlint 的基线输出
+testdata/       验收样例（lint 埋点版 / 干净版 / 排版前后 / 强制换行 golden）+ 真 markdownlint 的基线输出
 ```
 
 ## 约束
